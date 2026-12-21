@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bidcheck"
-version = "0.3.0"
-description = "Turn a tender document into a structured bid/no-bid qualification checklist"
+version = "0.3.1"
+description = "Tender-qualification skill for Grok Bot and other agents: bid/no-bid checklist, fit scoring, board pack"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Armen Aghinyan" }]
-keywords = ["tender", "procurement", "bid-qualification", "grok", "xai"]
+keywords = ["tender", "procurement", "bid-qualification", "grok", "grok-bot", "xai", "agent-skill"]
 dependencies = []
 
 [project.scripts]

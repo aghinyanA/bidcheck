@@ -1,8 +1,9 @@
-# BidCheck
+# BidCheck for Grok Bot
 
 [![tests](https://github.com/aghinyanA/bidcheck/actions/workflows/tests.yml/badge.svg)](https://github.com/aghinyanA/bidcheck/actions/workflows/tests.yml)
 
-**Tender document in, bid/no-bid qualification checklist out.**
+**A tender-qualification skill any Grok Bot user can run.**
+Tender document in, bid/no-bid verdict with reasons out.
 
 BidCheck reads a tender document (Markdown, plain text, a text-based PDF,
 or a TED notice saved as JSON/XML) and produces a structured qualification
@@ -10,14 +11,39 @@ checklist a bid team can act on in minutes: buyer, submission deadline with
 a days-remaining countdown, clarification-question deadline, eligibility
 requirements, mandatory documents, evaluation criteria, commercial/legal
 red flags, and the go/no-go questions that must be answered before anyone
-starts writing a bid.
+starts writing a bid. With a company profile it also scores the fit
+(six weighted dimensions, each with a rationale), names the route to
+market, and returns a QUALIFY / HOLD / DECLINE verdict. The judgement
+stays human; the reading does not have to be.
 
-It is the open-source core of [Pursignia](https://pursignia.com), a
-bid/no-bid desk for European defence and critical-infrastructure
-suppliers, built by a procurement practitioner: the first hour of every
-bid decision is usually spent re-reading the same document to extract
-the same seven things. BidCheck does that hour in seconds, scores the
-fit against your company profile, and leaves the judgement to humans.
+It is built to be picked up by other people's bots, not just its
+author's: zero dependencies, deterministic scoring, stable JSON out,
+and the safety rules (never submit a bid, never contact the buyer,
+clearance/export flagged as questions, verdict is not a prediction of
+award) written into the skill itself.
+
+**Who it is for**
+
+- **Defence and critical-infrastructure suppliers** who receive more
+  notices than senior people can read and need a defensible qualify /
+  hold / decline call on each one.
+- **Bid managers** who want the first hour of every bid decision done
+  before the meeting, deadlines and red flags already listed.
+- **Grok Bot builders** who want a ready-made qualification step for a
+  tender-watch agent: weekly sweep in, ranked shortlist out.
+
+**Start here**
+
+- [`SKILL.md`](SKILL.md): the agent skill definition. Copy this into
+  your bot's skill set; it carries the commands, output fields, and
+  safety rules.
+- [`docs/grok-bot.md`](docs/grok-bot.md): recipes for Grok Bot users,
+  including the weekly tender sweep and five-minute profile setup.
+- [`examples/grok_bot_prompts.md`](examples/grok_bot_prompts.md):
+  copy-paste prompts (qualify this tender, weekly sweep, board pack
+  for Friday, who keeps winning this buyer, decline register).
+- [`docs/json-schema.md`](docs/json-schema.md): the machine-readable
+  output, key by key.
 
 ## Three ways in, one checklist out
 
@@ -63,7 +89,7 @@ bidcheck examples/sample_tender.md --offline --today 2026-12-21
 export XAI_API_KEY=...            # from console.x.ai
 bidcheck tender.pdf --grok
 
-# Machine-readable output for a pipeline / spreadsheet / CRM
+# Machine-readable output for agents / pipelines (schema: docs/json-schema.md)
 bidcheck tender.md --format json -o qualification.json
 
 # Choose a model (default: $XAI_MODEL, else grok-4)
@@ -281,8 +307,9 @@ the suite on Python 3.11 and 3.12.
       stored profile (products, CPV, countries, exclusions)
 - [x] Award history: repeat-winner detection and re-tender window
 - [x] Bid board pack: sourced one-document pack for the bid/no-bid meeting
-- [ ] Weekly tender sweep agent: watch sources, qualify new notices with
-      BidCheck, deliver a ranked shortlist
+- [x] Weekly tender sweep recipe for Grok Bot users: watch sources,
+      qualify new notices with BidCheck, deliver a ranked shortlist
+      (docs/grok-bot.md, SKILL.md, examples/grok_bot_prompts.md)
 - [ ] OCR path for scanned PDFs
 
 ## Status and honesty note

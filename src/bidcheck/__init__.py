@@ -8,7 +8,7 @@ from .profile import CompanyProfile, load_profile
 from .scoring import assess
 from .ted import parse_ted_notice
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 __all__ = [
     "CompanyProfile", "Qualification", "analyse_awards", "assess",
     "extract_offline", "load_awards", "load_profile", "parse_ted_notice",
