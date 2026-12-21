@@ -27,13 +27,19 @@ export-control advice.
 | Input | Required | Notes |
 |---|---|---|
 | Tender document | yes | `.md`, `.txt`, text-based `.pdf`, or a TED notice saved as `.json` (Search API style) / `.xml` (eForms UBL) |
-| Company profile JSON | for scoring | Products with keywords, CPV codes, countries, exclusion keywords. Start from `examples/sample_profile.json`; setup takes about five minutes (see `docs/grok-bot.md`) |
+| Company profile JSON | for scoring | Products with keywords, CPV codes, countries, exclusion keywords. Start from a segment pack in `profiles/` (EO/IR, C-UAS, naval, cyber, facilities) and edit keywords; setup takes about five minutes (see `docs/grok-bot.md`) |
 | Award history JSON | optional | Buyer, winner, title, award date, value, duration, from published award notices. Start from `examples/sample_awards.json` |
 | `XAI_API_KEY` | Grok engine only | Read from the environment, never written to disk |
 
 ## Commands
 
 ```bash
+# Zero-setup demo (embedded fictional tender, verdict + board-pack summary)
+bidcheck demo
+
+# MCP server for agent hosts (tools: qualify_tender, qualify_ted_notice, board_pack)
+bidcheck mcp   # see docs/mcp.md
+
 # Qualify one tender, scored against the profile (offline, no key)
 bidcheck tender.md --offline --profile profile.json --awards awards.json
 

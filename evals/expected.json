@@ -1,0 +1,148 @@
+{
+  "_about": "Fictional eval set. Expected verdicts are the bid-board judgement a human would make given the segment profile, written before running the scorer. Accuracy is reported as measured; cases are not edited to inflate it.",
+  "today": "2026-12-21",
+  "cases": [
+    {
+      "id": "01-eoir-strong-fit",
+      "file": "cases/01-eoir-strong-fit.md",
+      "profile": "profiles/eo-ir-supplier.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Strong EO/IR fit in a home market with time to bid."
+    },
+    {
+      "id": "02-eoir-exclusion",
+      "file": "cases/02-eoir-exclusion.md",
+      "profile": "profiles/eo-ir-supplier.json",
+      "expected_verdict": "DECLINE",
+      "rationale": "Good camera fit but scope includes weapon mounts: exclusion line."
+    },
+    {
+      "id": "03-cuas-strong-fit",
+      "file": "cases/03-cuas-strong-fit.md",
+      "profile": "profiles/c-uas-supplier.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core counter-drone scope in a home market."
+    },
+    {
+      "id": "04-cuas-integrator-route",
+      "file": "cases/04-cuas-integrator-route.md",
+      "profile": "profiles/c-uas-supplier.json",
+      "expected_verdict": "HOLD",
+      "rationale": "Partial fit, delivery led by a system integrator: hold until route is real."
+    },
+    {
+      "id": "05-naval-strong-fit",
+      "file": "cases/05-naval-strong-fit.md",
+      "profile": "profiles/naval-systems.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Patrol vessel systems in a home market, framework with extensions."
+    },
+    {
+      "id": "06-eoir-platform-route",
+      "file": "cases/06-eoir-platform-route.md",
+      "profile": "profiles/eo-ir-supplier.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Strong fit reaching the buyer through the shipbuilder: qualify to pursue that route."
+    },
+    {
+      "id": "07-cyber-strong-fit",
+      "file": "cases/07-cyber-strong-fit.md",
+      "profile": "profiles/cyber-security.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core SOC scope, home market, framework."
+    },
+    {
+      "id": "08-cyber-exclusion",
+      "file": "cases/08-cyber-exclusion.md",
+      "profile": "profiles/cyber-security.json",
+      "expected_verdict": "DECLINE",
+      "rationale": "Offensive cyber scope crosses the profile exclusion line."
+    },
+    {
+      "id": "09-facilities-strong-fit",
+      "file": "cases/09-facilities-strong-fit.md",
+      "profile": "profiles/facilities-services.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core cleaning scope in a home market."
+    },
+    {
+      "id": "10-facilities-wrong-country",
+      "file": "cases/10-facilities-wrong-country.md",
+      "profile": "profiles/facilities-services.json",
+      "expected_verdict": "HOLD",
+      "rationale": "Strong fit but outside the profile markets and a tight deadline."
+    },
+    {
+      "id": "11-eoir-past-deadline",
+      "file": "cases/11-eoir-past-deadline.md",
+      "profile": "profiles/eo-ir-supplier.json",
+      "expected_verdict": "DECLINE",
+      "rationale": "Deadline already passed: cannot bid, whatever the fit."
+    },
+    {
+      "id": "12-facilities-incumbent-lockin",
+      "file": "cases/12-facilities-incumbent-lockin.md",
+      "profile": "profiles/facilities-services.json",
+      "expected_verdict": "HOLD",
+      "rationale": "Repeat winner and heavy burden: hold and interrogate before committing.",
+      "awards": "cases/12-awards.json"
+    },
+    {
+      "id": "13-cuas-clearance-flag",
+      "file": "cases/13-cuas-clearance-flag.md",
+      "profile": "profiles/c-uas-supplier.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Strong fit; clearance and export terms flagged as questions, not a decline.",
+      "expect_review_questions": true
+    },
+    {
+      "id": "14-eoir-adjacent-decline",
+      "file": "cases/14-eoir-adjacent-decline.md",
+      "profile": "profiles/eo-ir-supplier.json",
+      "expected_verdict": "DECLINE",
+      "rationale": "Radar-only scope with no EO/IR fit and a short deadline."
+    },
+    {
+      "id": "15-cyber-partial-fit",
+      "file": "cases/15-cyber-partial-fit.md",
+      "profile": "profiles/cyber-security.json",
+      "expected_verdict": "HOLD",
+      "rationale": "Single-keyword partial fit: hold until scope is clearer."
+    },
+    {
+      "id": "16-cyber-no-fit",
+      "file": "cases/16-cyber-no-fit.md",
+      "profile": "profiles/cyber-security.json",
+      "expected_verdict": "DECLINE",
+      "rationale": "Catering scope against a cyber profile: no product fit at all."
+    },
+    {
+      "id": "17-eoir-short-deadline",
+      "file": "cases/17-eoir-short-deadline.md",
+      "profile": "profiles/eo-ir-supplier.json",
+      "expected_verdict": "HOLD",
+      "rationale": "Strong fit but five days to deadline: hold unless bid is already prepared."
+    },
+    {
+      "id": "18-naval-refit-strategic",
+      "file": "cases/18-naval-refit-strategic.md",
+      "profile": "profiles/naval-systems.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Long-term refit framework, core maintenance fit."
+    },
+    {
+      "id": "19-facilities-heavy-burden",
+      "file": "cases/19-facilities-heavy-burden.md",
+      "profile": "profiles/facilities-services.json",
+      "expected_verdict": "HOLD",
+      "rationale": "Good fit buried under eligibility burden and incumbent signals."
+    },
+    {
+      "id": "20-cuas-weak-outside-market",
+      "file": "cases/20-cuas-weak-outside-market.md",
+      "profile": "profiles/c-uas-supplier.json",
+      "expected_verdict": "DECLINE",
+      "rationale": "Weak single-keyword fit, outside profile markets, heavy burden, short deadline."
+    }
+  ]
+}

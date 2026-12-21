@@ -1,0 +1,67 @@
+{
+  "_about": "Template profile pack for electro-optical / infrared camera and surveillance suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "EO/IR supplier (segment template - rename me)",
+  "countries": [
+    "NO",
+    "SE",
+    "DK",
+    "FI",
+    "EE",
+    "LV",
+    "LT",
+    "PL",
+    "DE",
+    "NL",
+    "GB"
+  ],
+  "cpv_codes": [
+    "38600000",
+    "35120000",
+    "32323500",
+    "35700000",
+    "32570000"
+  ],
+  "exclusions": [
+    "weapon",
+    "ammunition",
+    "explosives",
+    "firearm"
+  ],
+  "products": [
+    {
+      "keywords": [
+        "eo/ir",
+        "electro-optical",
+        "infrared camera",
+        "thermal imaging",
+        "thermal camera",
+        "gimbal",
+        "stabilised camera",
+        "stabilized camera",
+        "long-range camera"
+      ],
+      "name": "EO/IR camera systems"
+    },
+    {
+      "keywords": [
+        "surveillance system",
+        "observation system",
+        "border surveillance",
+        "coastal surveillance",
+        "perimeter surveillance",
+        "video surveillance",
+        "searchlight"
+      ],
+      "name": "Surveillance and observation systems"
+    },
+    {
+      "keywords": [
+        "optronics",
+        "camera maintenance",
+        "sensor maintenance",
+        "through-life support"
+      ],
+      "name": "Optronics support and maintenance"
+    }
+  ]
+}

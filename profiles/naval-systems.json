@@ -1,0 +1,65 @@
+{
+  "_about": "Template profile pack for naval vessel systems, equipment and support suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Naval systems supplier (segment template - rename me)",
+  "countries": [
+    "NO",
+    "SE",
+    "DK",
+    "FI",
+    "EE",
+    "LV",
+    "LT",
+    "PL",
+    "DE",
+    "NL",
+    "GB"
+  ],
+  "cpv_codes": [
+    "34500000",
+    "35500000",
+    "50240000",
+    "63720000",
+    "35120000"
+  ],
+  "exclusions": [
+    "weapon",
+    "ammunition",
+    "explosives",
+    "torpedo"
+  ],
+  "products": [
+    {
+      "keywords": [
+        "naval vessel",
+        "patrol vessel",
+        "coast guard vessel",
+        "ship systems",
+        "marine equipment",
+        "bridge systems",
+        "navigation system"
+      ],
+      "name": "Vessel systems and equipment"
+    },
+    {
+      "keywords": [
+        "naval radar",
+        "marine radar",
+        "sonar",
+        "naval communications",
+        "maritime surveillance"
+      ],
+      "name": "Naval sensors and communications"
+    },
+    {
+      "keywords": [
+        "ship maintenance",
+        "vessel maintenance",
+        "refit",
+        "dry dock",
+        "through-life support",
+        "in-service support"
+      ],
+      "name": "Ship maintenance and refit"
+    }
+  ]
+}

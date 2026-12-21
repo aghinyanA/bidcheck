@@ -1,0 +1,65 @@
+{
+  "_about": "Template profile pack for counter-drone / counter-UAS detection and mitigation suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "C-UAS supplier (segment template - rename me)",
+  "countries": [
+    "NO",
+    "SE",
+    "DK",
+    "FI",
+    "EE",
+    "LV",
+    "LT",
+    "PL",
+    "DE",
+    "NL",
+    "GB",
+    "FR"
+  ],
+  "cpv_codes": [
+    "35600000",
+    "35700000",
+    "35120000",
+    "32323500",
+    "32570000"
+  ],
+  "exclusions": [
+    "weapon",
+    "ammunition",
+    "explosives",
+    "missile"
+  ],
+  "products": [
+    {
+      "keywords": [
+        "counter-drone",
+        "counter uas",
+        "c-uas",
+        "drone detection",
+        "uas detection",
+        "airspace awareness",
+        "low-altitude surveillance"
+      ],
+      "name": "Counter-drone detection"
+    },
+    {
+      "keywords": [
+        "drone mitigation",
+        "uas mitigation",
+        "rf jamming",
+        "drone interdiction",
+        "counter-uas effector"
+      ],
+      "name": "Drone mitigation"
+    },
+    {
+      "keywords": [
+        "radar sensor",
+        "rf sensor",
+        "acoustic sensor",
+        "eo/ir tracking",
+        "sensor fusion"
+      ],
+      "name": "Sensors for air defence"
+    }
+  ]
+}

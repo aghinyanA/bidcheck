@@ -1,0 +1,59 @@
+{
+  "_about": "Template profile pack for facilities management, cleaning and building maintenance suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Facilities services supplier (segment template - rename me)",
+  "countries": [
+    "NO",
+    "SE",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "GB",
+    "IE"
+  ],
+  "cpv_codes": [
+    "90910000",
+    "79993000",
+    "50700000",
+    "50000000",
+    "77310000"
+  ],
+  "exclusions": [
+    "catering",
+    "security guarding",
+    "construction works"
+  ],
+  "products": [
+    {
+      "keywords": [
+        "facilities management",
+        "facility management",
+        "building management",
+        "caretaker services",
+        "hard facilities",
+        "soft facilities"
+      ],
+      "name": "Facilities management"
+    },
+    {
+      "keywords": [
+        "cleaning services",
+        "office cleaning",
+        "industrial cleaning",
+        "window cleaning",
+        "waste management"
+      ],
+      "name": "Cleaning services"
+    },
+    {
+      "keywords": [
+        "building maintenance",
+        "planned maintenance",
+        "reactive maintenance",
+        "grounds maintenance",
+        "hvac maintenance"
+      ],
+      "name": "Building maintenance"
+    }
+  ]
+}

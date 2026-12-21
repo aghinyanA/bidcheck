@@ -9,6 +9,7 @@ from pathlib import Path
 from .awards import AwardsError, analyse_awards, load_awards
 from .boardpack import render_board_pack
 from .dates import apply_countdowns, parse_date
+from .demo import render_demo
 from .profile import ProfileError, load_profile
 from .scoring import assess
 from .grok import GrokError, extract_with_grok
@@ -31,7 +32,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "document",
-        help="Tender document: .md, .txt, .pdf, or a TED notice (.json/.xml)",
+        nargs="?",
+        help="Tender document: .md, .txt, .pdf, or a TED notice "
+        "(.json/.xml). Or the word 'demo' for the zero-setup fictional "
+        "demo, or 'mcp' to run the MCP server on stdio.",
+    )
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Zero-setup demo on embedded fictional material: verdict "
+        "plus board-pack summary, no files or API key needed",
+    )
+    parser.add_argument(
+        "--mcp",
+        action="store_true",
+        help="Run the MCP server (JSON-RPC over stdio) for agent hosts",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true", help="Rule-based extraction, no API key needed")
@@ -68,11 +83,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    path = Path(args.document)
-    if not path.is_file():
-        print(f"bidcheck: no such file: {path}", file=sys.stderr)
-        return 2
+    parser = build_parser()
+    args = parser.parse_args(argv)
     today = date.today()
     if args.today:
         parsed_today = parse_date(args.today)
@@ -80,6 +92,27 @@ def main(argv: list[str] | None = None) -> int:
             print(f"bidcheck: --today must be YYYY-MM-DD, got: {args.today}", file=sys.stderr)
             return 2
         today = parsed_today
+
+    if args.mcp or args.document == "mcp":
+        from .mcp_server import serve
+
+        return serve()
+    if args.demo or args.document == "demo":
+        output = render_demo(today if args.today else None)
+        if args.output:
+            Path(args.output).write_text(output, encoding="utf-8")
+            print(f"Wrote {args.output}", file=sys.stderr)
+        else:
+            sys.stdout.write(output)
+        return 0
+    if not args.document:
+        parser.error(
+            "a tender document is required (or run 'bidcheck demo')"
+        )
+    path = Path(args.document)
+    if not path.is_file():
+        print(f"bidcheck: no such file: {path}", file=sys.stderr)
+        return 2
 
     try:
         text = read_document(path)

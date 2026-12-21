@@ -5,8 +5,14 @@ The score is a qualification aid for the bid/no-bid discussion. It is
 NOT a prediction of award: it says how well this tender fits this
 company and how much friction stands in the way, nothing more.
 
-Hard rules:
+Hard rules (caps a bid board would apply before looking at the total):
 - An exclusion keyword match caps the total at 25, whatever the fit.
+- A submission deadline already passed caps the total at 25: the bid
+  cannot be submitted, however good the fit was.
+- No product keyword and no CPV match caps the total at 40: other
+  dimensions cannot compensate for not selling what is being bought.
+- Under a week to the deadline caps the total at 64 (HOLD at best):
+  qualify only if the bid is already substantially prepared.
 - Clearance / export / ITAR / dual-use terms are flagged as questions
   for the review, never concluded either way by this tool.
 """
@@ -21,6 +27,10 @@ from .models import Qualification
 from .profile import CompanyProfile
 
 EXCLUSION_CAP = 25
+PAST_DEADLINE_CAP = 25
+NO_FIT_CAP = 40
+SHORT_DEADLINE_CAP = 64
+SHORT_DEADLINE_DAYS = 7
 
 # dimension -> weight in the total (sums to 100)
 WEIGHTS = {
@@ -87,6 +97,7 @@ class Assessment:
     route: str = "direct"  # direct | through platform builder | through integrator
     route_reason: str = ""
     exclusion_hits: list[str] = field(default_factory=list)
+    caps_applied: list[str] = field(default_factory=list)
     review_questions: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -103,6 +114,7 @@ class Assessment:
             "route_reason": self.route_reason,
             "exclusion_hits": self.exclusion_hits,
             "exclusion_cap": EXCLUSION_CAP if self.exclusion_hits else None,
+            "caps_applied": self.caps_applied,
             "review_questions": self.review_questions,
             "dimensions": [
                 {
@@ -310,8 +322,19 @@ def assess(
     review_questions = [question for term, question in _REVIEW_TERMS if term in lowered]
 
     total = _clamp(sum(d.score * d.weight for d in dimensions) / 100)
+    caps_applied: list[str] = []
     if exclusion_hits:
         total = min(total, EXCLUSION_CAP)
+        caps_applied.append(f"exclusion cap {EXCLUSION_CAP}")
+    if days is not None and days < 0:
+        total = min(total, PAST_DEADLINE_CAP)
+        caps_applied.append(f"past-deadline cap {PAST_DEADLINE_CAP}")
+    if not best_hits and not cpv_exact and not cpv_prefix:
+        total = min(total, NO_FIT_CAP)
+        caps_applied.append(f"no-product-fit cap {NO_FIT_CAP}")
+    if days is not None and 0 <= days < SHORT_DEADLINE_DAYS:
+        total = min(total, SHORT_DEADLINE_CAP)
+        caps_applied.append(f"short-deadline cap {SHORT_DEADLINE_CAP}")
     if total >= 65:
         verdict = "QUALIFY"
     elif total >= 45:
@@ -321,6 +344,15 @@ def assess(
     if exclusion_hits:
         reason = (f"Exclusion keyword(s) matched ({', '.join(exclusion_hits)}); "
                   f"score capped at {EXCLUSION_CAP}.")
+    elif days is not None and days < 0:
+        reason = (f"Submission deadline passed {-days} day(s) ago; "
+                  f"score capped at {PAST_DEADLINE_CAP}.")
+    elif not best_hits and not cpv_exact and not cpv_prefix:
+        reason = ("No product keyword or CPV match against the profile; "
+                  f"score capped at {NO_FIT_CAP}.")
+    elif days is not None and 0 <= days < SHORT_DEADLINE_DAYS and verdict == "HOLD":
+        reason = (f"Strong fit but only {days} day(s) to the deadline; "
+                  "hold unless the bid is already substantially prepared.")
     elif verdict == "QUALIFY":
         reason = f"{fit_level} product fit via {route} route, with time to bid."
     elif verdict == "HOLD":
@@ -335,5 +367,6 @@ def assess(
         verdict_reason=reason, dimensions=dimensions, product=best_name,
         fit_level=fit_level, matched_keywords=best_hits, route=route,
         route_reason=route_reason, exclusion_hits=exclusion_hits,
+        caps_applied=caps_applied,
         review_questions=review_questions,
     )

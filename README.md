@@ -22,6 +22,19 @@ and the safety rules (never submit a bid, never contact the buyer,
 clearance/export flagged as questions, verdict is not a prediction of
 award) written into the skill itself.
 
+**Try it in 30 seconds, no setup:**
+
+```bash
+bidcheck demo
+# or, from a clone without installing:
+PYTHONPATH=src python3 -m bidcheck demo
+```
+
+A fictional tender, fictional company and fictional award history are
+embedded in the package: verdict, dimension scores and a board-pack
+summary, no files and no API key. `today` is pinned to 2026-12-21 so
+the demo is reproducible (pass `--today` to move it).
+
 **Who it is for**
 
 - **Defence and critical-infrastructure suppliers** who receive more
@@ -44,6 +57,12 @@ award) written into the skill itself.
   for Friday, who keeps winning this buyer, decline register).
 - [`docs/json-schema.md`](docs/json-schema.md): the machine-readable
   output, key by key.
+- [`docs/mcp.md`](docs/mcp.md): run BidCheck as an MCP server so any
+  agent host can call it as a tool (`bidcheck mcp`).
+- [`profiles/`](profiles/): segment profile packs (EO/IR, C-UAS,
+  naval, cyber, facilities). Pick one, edit the keywords, score.
+- [`evals/`](evals/): 20 fictional tenders with expected verdicts;
+  `python3 evals/run_evals.py` prints measured accuracy.
 
 ## Three ways in, one checklist out
 
@@ -75,6 +94,12 @@ PYTHONPATH=src python3 -m bidcheck examples/sample_tender.md --offline
 ## Usage
 
 ```bash
+# Zero-setup demo: embedded fictional tender, verdict + board-pack summary
+bidcheck demo
+
+# MCP server for agent hosts (JSON-RPC over stdio, docs/mcp.md)
+bidcheck mcp
+
 # Offline demo on the bundled fictional tender
 bidcheck examples/sample_tender.md --offline
 
@@ -194,6 +219,11 @@ Verdict from the weighted total: **QUALIFY** at 65+, **HOLD** at 45-64,
 
 - An **exclusion keyword** match caps the total at 25, whatever the fit.
   Exclusions are the tenders you never bid on, decided in advance.
+- A **deadline already passed** caps the total at 25, **no product
+  keyword or CPV match** caps it at 40, and **under a week to the
+  deadline** caps it at 64 (HOLD at best, unless the bid is already
+  substantially prepared). Other dimensions cannot compensate for
+  not selling what is being bought, or for having no time to bid.
 - **Clearance, export, ITAR and dual-use terms are flagged as questions**
   for the review, never concluded by the tool.
 
@@ -226,6 +256,30 @@ lighting maintenance (Fit); route to market: direct.
 Note the shape of that verdict: qualify, but the board pack still puts
 the entrenched incumbent and the eligibility burden on the table.
 
+## Segment profile packs
+
+Nobody should write a profile from scratch. `profiles/` ships five
+segment templates; pick the closest, rename the company, edit the
+product keywords to your catalogue, trim the countries to your
+markets, and keep the exclusions honest:
+
+| Pack | For |
+|---|---|
+| `profiles/eo-ir-supplier.json` | EO/IR cameras, surveillance, optronics support |
+| `profiles/c-uas-supplier.json` | Counter-drone detection and mitigation |
+| `profiles/naval-systems.json` | Vessel systems, naval sensors, refit and support |
+| `profiles/cyber-security.json` | SOC services, security consulting, security software |
+| `profiles/facilities-services.json` | Facilities management, cleaning, building maintenance |
+
+```bash
+bidcheck tender.md --offline --profile profiles/eo-ir-supplier.json --board-pack
+```
+
+Keywords are matched as plain phrases against the document text, so
+five minutes of keyword editing is the whole setup. CPV codes in the
+packs are realistic segment divisions; replace them with the exact
+codes you actually bid under.
+
 ## Award history and the bid board pack
 
 `--awards awards.json` reads a list you maintain from award notices:
@@ -242,6 +296,34 @@ documents; Competitive read; Timing; Open questions for review. Every
 claim carries its source where feasible (extraction field, document
 line, profile, or awards file); anything missing is labelled not found,
 never filled in.
+
+## MCP server: BidCheck as an agent tool
+
+`bidcheck mcp` runs a Model Context Protocol server (JSON-RPC over
+stdio, standard library only) with three tools: `qualify_tender`,
+`qualify_ted_notice` and `board_pack`. Any MCP-speaking agent host can
+call tender qualification directly, with the safety rules carried in
+the tool descriptions. Config snippet and tool reference:
+[docs/mcp.md](docs/mcp.md).
+
+## Eval set
+
+`evals/` holds 20 fictional tenders (strong fit, exclusion,
+incumbent lock-in, clearance flag, past deadline, wrong country,
+adjacent fit, integrator and platform routes, heavy eligibility
+burden, short deadline), each scored against a segment profile pack.
+Expected verdicts are the bid-board judgement a human would make given
+that profile. Run it:
+
+```bash
+python3 evals/run_evals.py
+```
+
+Current measured accuracy: **20/20 (100%)** on this fictional set,
+with a test asserting at least 85%. Treat it as a regression set that
+keeps scoring honest when rules change, not as field accuracy on real
+tenders; the cases were written to cover the decision shapes a bid
+board actually argues about.
 
 ## Architecture
 
@@ -266,6 +348,8 @@ tender.md / .txt / .pdf        TED notice .json / .xml
         v
   render_markdown/json     render.py
   render_board_pack()      boardpack.py  sourced pack for the bid board
+  demo                     demo.py       embedded fictional demo
+  MCP server (stdio)       mcp_server.py qualify / TED / board pack tools
 ```
 
 Design choices:
@@ -289,12 +373,14 @@ Design choices:
 python3 -m unittest discover -s tests -v
 ```
 
-47 tests, no network, no API key: offline extraction against the sample
+59 tests, no network, no API key: offline extraction against the sample
 tender, deadline parsing and countdowns, TED JSON/XML import, profile
-scoring and verdicts (including the exclusion cap), award-history
-analysis, board pack rendering, CLI markdown/JSON modes, clean failure
-without a key, and PDF text extraction on a generated fixture. CI runs
-the suite on Python 3.11 and 3.12.
+scoring and verdicts (including the exclusion, past-deadline, no-fit
+and short-deadline caps), award-history analysis, board pack rendering,
+CLI markdown/JSON modes, the zero-setup demo, segment profile packs,
+the MCP server (in-process JSON-RPC), the 20-case eval set at 85%+
+accuracy, clean failure without a key, and PDF text extraction on a
+generated fixture. CI runs the suite on Python 3.11 and 3.12.
 
 ## Roadmap
 
@@ -310,6 +396,8 @@ the suite on Python 3.11 and 3.12.
 - [x] Weekly tender sweep recipe for Grok Bot users: watch sources,
       qualify new notices with BidCheck, deliver a ranked shortlist
       (docs/grok-bot.md, SKILL.md, examples/grok_bot_prompts.md)
+- [x] Zero-setup demo (`bidcheck demo`), segment profile packs,
+      MCP server for agent hosts, 20-case eval set
 - [ ] OCR path for scanned PDFs
 
 ## Status and honesty note

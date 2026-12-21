@@ -1,0 +1,67 @@
+{
+  "_about": "Template profile pack for cyber security services and software suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Cyber security supplier (segment template - rename me)",
+  "countries": [
+    "NO",
+    "SE",
+    "DK",
+    "FI",
+    "EE",
+    "LV",
+    "LT",
+    "PL",
+    "DE",
+    "NL",
+    "GB",
+    "FR",
+    "IE"
+  ],
+  "cpv_codes": [
+    "72200000",
+    "72300000",
+    "72400000",
+    "72500000",
+    "48760000"
+  ],
+  "exclusions": [
+    "offensive cyber",
+    "exploit development",
+    "surveillance malware"
+  ],
+  "products": [
+    {
+      "keywords": [
+        "security operations centre",
+        "security operations center",
+        "soc services",
+        "threat detection",
+        "incident response",
+        "siem",
+        "managed detection"
+      ],
+      "name": "Security operations and monitoring"
+    },
+    {
+      "keywords": [
+        "penetration testing",
+        "security audit",
+        "risk assessment",
+        "security consulting",
+        "vulnerability assessment",
+        "red team"
+      ],
+      "name": "Cyber security consulting"
+    },
+    {
+      "keywords": [
+        "endpoint protection",
+        "antivirus",
+        "firewall",
+        "network security",
+        "identity and access management",
+        "zero trust"
+      ],
+      "name": "Endpoint and network security software"
+    }
+  ]
+}

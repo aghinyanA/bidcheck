@@ -1,0 +1,30 @@
+[
+  {
+    "buyer": "Exampleton City Council (fictional)",
+    "winner": "CleanCo Example AB (fictional)",
+    "title": "Cleaning services",
+    "award_date": "2020-04-01",
+    "value": 2100000,
+    "currency": "EUR",
+    "duration_years": 3
+  },
+  {
+    "buyer": "Exampleton City Council (fictional)",
+    "winner": "CleanCo Example AB (fictional)",
+    "title": "Cleaning services",
+    "award_date": "2023-04-01",
+    "value": 2300000,
+    "currency": "EUR",
+    "duration_years": 3,
+    "contract_end": "2026-03-31"
+  },
+  {
+    "buyer": "Exampleton City Council (fictional)",
+    "winner": "OtherClean Example AB (fictional)",
+    "title": "Window cleaning",
+    "award_date": "2022-09-01",
+    "value": 180000,
+    "currency": "EUR",
+    "duration_years": 2
+  }
+]
