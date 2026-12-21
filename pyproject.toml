@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bidcheck"
+version = "0.1.0"
+description = "Turn a tender document into a structured bid/no-bid qualification checklist"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Armen Aghinyan" }]
+keywords = ["tender", "procurement", "bid-qualification", "grok", "xai"]
+dependencies = []
+
+[project.scripts]
+bidcheck = "bidcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
