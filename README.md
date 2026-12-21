@@ -1,0 +1,2 @@
+# bidcheck
+Bid intelligence platform  
