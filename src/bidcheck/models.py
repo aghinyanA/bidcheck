@@ -10,6 +10,11 @@ class Qualification:
     title: str = "Untitled tender"
     buyer: str | None = None
     deadline: str | None = None
+    clarification_deadline: str | None = None
+    # Filled by dates.apply_countdowns(); None when the date is missing
+    # or unparseable. Negative means the date has passed.
+    days_to_deadline: int | None = None
+    days_to_clarification_deadline: int | None = None
     reference: str | None = None
     eligibility_requirements: list[str] = field(default_factory=list)
     mandatory_documents: list[str] = field(default_factory=list)
@@ -37,6 +42,7 @@ class Qualification:
             title=text("title") or "Untitled tender",
             buyer=text("buyer"),
             deadline=text("deadline"),
+            clarification_deadline=text("clarification_deadline"),
             reference=text("reference"),
             eligibility_requirements=items("eligibility_requirements"),
             mandatory_documents=items("mandatory_documents"),

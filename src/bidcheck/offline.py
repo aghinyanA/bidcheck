@@ -21,6 +21,15 @@ _LABELS = {
         "deadline",
         "submit by",
     ),
+    "clarification_deadline": (
+        "clarification deadline",
+        "clarification questions deadline",
+        "deadline for clarification questions",
+        "deadline for questions",
+        "questions deadline",
+        "clarification questions by",
+        "last date for clarification questions",
+    ),
     "reference": ("reference", "tender reference", "procurement reference", "case number", "ref"),
 }
 
@@ -141,10 +150,22 @@ def extract_offline(text: str) -> Qualification:
 
     if result.deadline is None:
         for line in text.splitlines():
-            if "deadline" in line.lower() or "submit" in line.lower():
+            lowered_line = line.lower()
+            if "clarification" in lowered_line or "question" in lowered_line:
+                continue
+            if "deadline" in lowered_line or "submit" in lowered_line:
                 found = _DATE_RE.search(line)
                 if found:
                     result.deadline = found.group(1)
+                    break
+
+    if result.clarification_deadline is None:
+        for line in text.splitlines():
+            lowered_line = line.lower()
+            if "clarification" in lowered_line or "questions" in lowered_line:
+                found = _DATE_RE.search(line)
+                if found:
+                    result.clarification_deadline = found.group(1)
                     break
 
     lowered = text.lower()
@@ -166,6 +187,11 @@ def _go_no_go_questions(q: Qualification) -> list[str]:
         questions.insert(0, "What is the submission deadline? It was not found in the document.")
     else:
         questions.insert(0, f"Can the full bid be produced and approved before {q.deadline}?")
+    if q.clarification_deadline:
+        questions.insert(
+            1,
+            f"Are our clarification questions submitted before {q.clarification_deadline}?",
+        )
     if q.buyer is None:
         questions.append("Who is the buyer, and do we have any existing relationship or conflict?")
     if not q.evaluation_criteria:

@@ -20,7 +20,7 @@ DEFAULT_MODEL = "grok-4"
 
 _SYSTEM_PROMPT = """You qualify public and private tenders for a bid team.
 Read the tender document and return ONLY a JSON object with these keys:
-title, buyer, deadline, reference (strings or null),
+title, buyer, deadline, clarification_deadline, reference (strings or null),
 eligibility_requirements, mandatory_documents, evaluation_criteria,
 risks_red_flags, go_no_go_questions (arrays of short strings).
 Rules: copy dates, names and references exactly as written; use null or an

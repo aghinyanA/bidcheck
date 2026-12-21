@@ -6,6 +6,7 @@
 Buyer: Port of Northhaven Authority (fictional)
 Reference: PNA-2027-014
 Submission deadline: 2027-03-15 12:00
+Clarification questions deadline: 2027-02-22 12:00
 
 The Port of Northhaven Authority invites tenders for preventive and
 corrective maintenance of harbour lighting across three fictional ferry
