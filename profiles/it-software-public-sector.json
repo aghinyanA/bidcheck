@@ -1,0 +1,65 @@
+{
+  "_about": "Template profile pack for IT and software suppliers to the public sector. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "IT and software supplier (segment template - rename me)",
+  "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "PL",
+    "FR",
+    "GB",
+    "IE",
+    "BE",
+    "AT"
+  ],
+  "cpv_codes": [
+    "48000000",
+    "72000000",
+    "72200000",
+    "72300000",
+    "30200000"
+  ],
+  "exclusions": [
+    "offensive cyber",
+    "gambling software",
+    "cryptocurrency mining"
+  ],
+  "products": [
+    {
+      "name": "Software and SaaS platforms",
+      "keywords": [
+        "software platform",
+        "saas",
+        "cloud software",
+        "case management system",
+        "document management system",
+        "software licences"
+      ]
+    },
+    {
+      "name": "IT services and integration",
+      "keywords": [
+        "it services",
+        "systems integration",
+        "software development",
+        "cloud migration",
+        "application support",
+        "digital services"
+      ]
+    },
+    {
+      "name": "Data and infrastructure",
+      "keywords": [
+        "data platform",
+        "data services",
+        "cloud infrastructure",
+        "hosting services",
+        "computer equipment",
+        "network infrastructure"
+      ]
+    }
+  ]
+}

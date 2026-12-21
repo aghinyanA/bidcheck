@@ -1,6 +1,6 @@
 """Benchmark: BidCheck verdicts vs a keyword-alert baseline.
 
-Method (docs/benchmark.md): the 20 fictional eval tenders, each with
+Method (docs/benchmark.md): the 26 fictional eval tenders, each with
 a human bid-board verdict written before scoring. Two systems read
 the same tender against the same segment profile:
 

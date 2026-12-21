@@ -20,9 +20,13 @@ root, and the machine-readable output is documented in
 
 ## Who this is for
 
-- **Defence and critical-infrastructure suppliers** who receive more
-  tender notices than senior people can read, and need a defensible
-  qualify / hold / decline call on each one.
+- **Any supplier selling to governments and public buyers in
+  Europe** - construction, healthcare, energy, IT, transport,
+  environmental services - who receives more tender notices than
+  senior people can read, and needs a defensible qualify / hold /
+  decline call on each one. TED covers all sectors above the EU
+  thresholds; BidCheck was born in defence, where qualification is
+  hardest, and defence remains the flagship segment.
 - **Bid managers** who want the first hour of every bid decision (the
   re-reading) done before the meeting, with deadlines, eligibility,
   mandatory documents, red flags and go/no-go questions already listed.

@@ -143,6 +143,48 @@
       "profile": "profiles/c-uas-supplier.json",
       "expected_verdict": "DECLINE",
       "rationale": "Weak single-keyword fit, outside profile markets, heavy burden, short deadline."
+    },
+    {
+      "id": "21-construction-strong-fit",
+      "file": "cases/21-construction-strong-fit.md",
+      "profile": "profiles/construction-infrastructure.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core construction infrastructure scope in a profile market with time to bid."
+    },
+    {
+      "id": "22-healthcare-strong-fit",
+      "file": "cases/22-healthcare-strong-fit.md",
+      "profile": "profiles/healthcare-medtech.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core healthcare medtech scope in a profile market with time to bid."
+    },
+    {
+      "id": "23-energy-strong-fit",
+      "file": "cases/23-energy-strong-fit.md",
+      "profile": "profiles/energy-utilities.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core energy utilities scope in a profile market with time to bid."
+    },
+    {
+      "id": "24-it-strong-fit",
+      "file": "cases/24-it-strong-fit.md",
+      "profile": "profiles/it-software-public-sector.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core it software public sector scope in a profile market with time to bid."
+    },
+    {
+      "id": "25-transport-strong-fit",
+      "file": "cases/25-transport-strong-fit.md",
+      "profile": "profiles/transport-logistics.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core transport logistics scope in a profile market with time to bid."
+    },
+    {
+      "id": "26-environmental-strong-fit",
+      "file": "cases/26-environmental-strong-fit.md",
+      "profile": "profiles/environmental-services.json",
+      "expected_verdict": "QUALIFY",
+      "rationale": "Core environmental services scope in a profile market with time to bid."
     }
   ]
 }

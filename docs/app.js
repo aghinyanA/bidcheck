@@ -52,6 +52,50 @@ const SEGMENTS = {
     keywords: ["facilities management", "cleaning services",
       "building maintenance"]
   },
+  "construction-infrastructure": {
+    triggers: ["construction", "bridge", "road construction", "roadworks",
+      "civil engineering", "infrastructure construction", "building works",
+      "renovation", "refurbishment"],
+    cpv: ["45000000", "45200000", "45230000", "71500000"],
+    keywords: ["construction works", "road construction", "bridge construction",
+      "civil engineering works", "building construction"]
+  },
+  "healthcare-medtech": {
+    triggers: ["hospital", "medical device", "medtech", "medical equipment",
+      "healthcare", "clinical", "diagnostic equipment", "patient monitoring"],
+    cpv: ["33100000", "33600000", "85100000", "50420000"],
+    keywords: ["medical equipment", "medical device", "hospital equipment",
+      "healthcare services", "medical supplies"]
+  },
+  "energy-utilities": {
+    triggers: ["solar", "wind turbine", "wind power", "renewable energy",
+      "power grid", "grid", "substation", "electricity distribution",
+      "energy efficiency", "photovoltaic"],
+    cpv: ["09300000", "31100000", "31200000", "45251100"],
+    keywords: ["renewable energy", "solar power", "wind power",
+      "electricity distribution", "energy services"]
+  },
+  "it-software-public-sector": {
+    triggers: ["software", "saas", "cloud", "it services", "digital services",
+      "case management system", "data platform", "systems integration"],
+    cpv: ["48000000", "72000000", "72200000", "72300000"],
+    keywords: ["software platform", "cloud software", "it services",
+      "information system", "data services"]
+  },
+  "transport-logistics": {
+    triggers: ["bus", "buses", "rail", "train", "tram", "public transport",
+      "logistics", "fleet management", "rolling stock"],
+    cpv: ["34000000", "34100000", "34600000", "60100000"],
+    keywords: ["public transport", "bus services", "rail transport services",
+      "logistics services", "vehicle supply"]
+  },
+  "environmental-services": {
+    triggers: ["waste", "recycling", "wastewater", "sewage", "water supply",
+      "water distribution", "environmental services", "remediation"],
+    cpv: ["90000000", "90500000", "90400000", "65100000"],
+    keywords: ["waste management", "recycling services", "wastewater treatment",
+      "water distribution", "environmental services"]
+  },
   "sensors-radar": {
     triggers: ["radar", "sensor", "lidar", "sonar", "detection system",
       "perimeter sensor"],
@@ -65,7 +109,7 @@ const SEGMENTS = {
     keywords: ["communications equipment", "radio system"]
   },
   "software-it": {
-    triggers: ["software", "saas", "platform", "data analytics",
+    triggers: ["platform", "data analytics",
       "command and control", "c2 system"],
     cpv: ["48000000", "72200000", "72300000"],
     keywords: ["software", "information system", "data services"]
@@ -634,3 +678,43 @@ if (typeof window !== "undefined") {
   window.BidCheckDemo = { buildProfile, buildQuery, noticeToMatch,
     SAMPLE_TENDERS, SAMPLE_EARLY };
 }
+
+const PRESETS = {
+  defence: {
+    description: "We build EO/IR cameras and searchlights for coast guards in Sweden and Norway. We do not sell weapons or ammunition.",
+    products: "EO/IR cameras, searchlights"
+  },
+  construction: {
+    description: "We are a civil engineering contractor building roads and bridges for municipalities and road authorities in Sweden, Norway and Denmark. We do not do tunnelling.",
+    products: "road construction, bridge construction"
+  },
+  healthcare: {
+    description: "We supply medical devices and patient monitoring equipment to hospitals and regional health authorities in Germany, Netherlands and Sweden, with equipment servicing.",
+    products: "medical devices, patient monitoring, hospital equipment"
+  },
+  energy: {
+    description: "We deliver solar power systems and grid equipment to municipalities and utilities in Poland, Germany and France, plus energy efficiency services.",
+    products: "solar panels, substations, energy efficiency"
+  },
+  it: {
+    description: "We provide SaaS case management software and cloud migration services to municipalities and government agencies in Sweden, Finland and Ireland.",
+    products: "SaaS case management system, cloud software, IT services"
+  },
+  transport: {
+    description: "We operate electric bus services and fleet management for cities and regional transport authorities in Norway, Sweden and Netherlands.",
+    products: "electric buses, public transport services, fleet management"
+  }
+};
+
+document.querySelectorAll(".chip[data-preset]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const preset = PRESETS[chip.dataset.preset];
+    if (!preset) return;
+    document.getElementById("description").value = preset.description;
+    document.getElementById("products").value = preset.products;
+    document.querySelectorAll(".chip[data-preset]").forEach((c) =>
+      c.classList.toggle("active", c === chip));
+    document.getElementById("status").textContent =
+      "Segment loaded. Edit the description to your company, then search.";
+  });
+});

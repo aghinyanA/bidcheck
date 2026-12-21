@@ -1,0 +1,64 @@
+{
+  "_about": "Template profile pack for construction and civil-infrastructure contractors. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Construction and infrastructure supplier (segment template - rename me)",
+  "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "PL",
+    "FR",
+    "GB",
+    "IE",
+    "BE",
+    "AT"
+  ],
+  "cpv_codes": [
+    "45000000",
+    "45200000",
+    "45230000",
+    "71500000",
+    "71200000"
+  ],
+  "exclusions": [
+    "demolition",
+    "asbestos removal",
+    "tunnelling"
+  ],
+  "products": [
+    {
+      "name": "Road and bridge construction",
+      "keywords": [
+        "road construction",
+        "bridge construction",
+        "highway construction",
+        "roadworks",
+        "civil engineering works",
+        "infrastructure construction"
+      ]
+    },
+    {
+      "name": "Buildings and renovation",
+      "keywords": [
+        "building construction",
+        "school construction",
+        "hospital construction",
+        "renovation works",
+        "refurbishment works",
+        "construction works"
+      ]
+    },
+    {
+      "name": "Design and construction services",
+      "keywords": [
+        "construction supervision",
+        "site supervision",
+        "engineering design",
+        "architectural services",
+        "construction project management"
+      ]
+    }
+  ]
+}

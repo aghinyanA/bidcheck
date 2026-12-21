@@ -1,0 +1,63 @@
+{
+  "_about": "Template profile pack for healthcare and medical-technology suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Healthcare and medical-technology supplier (segment template - rename me)",
+  "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "PL",
+    "FR",
+    "GB",
+    "IE",
+    "BE",
+    "AT"
+  ],
+  "cpv_codes": [
+    "33100000",
+    "33600000",
+    "85100000",
+    "50420000",
+    "33140000"
+  ],
+  "exclusions": [
+    "clinical trials",
+    "pharmaceutical manufacturing",
+    "ambulance transport"
+  ],
+  "products": [
+    {
+      "name": "Medical devices and equipment",
+      "keywords": [
+        "medical device",
+        "medical equipment",
+        "diagnostic equipment",
+        "patient monitoring",
+        "hospital equipment",
+        "medical imaging"
+      ]
+    },
+    {
+      "name": "Medical consumables and supplies",
+      "keywords": [
+        "medical consumables",
+        "surgical supplies",
+        "medical supplies",
+        "disposable medical",
+        "wound care products"
+      ]
+    },
+    {
+      "name": "Healthcare services and support",
+      "keywords": [
+        "healthcare services",
+        "hospital services",
+        "medical equipment maintenance",
+        "equipment servicing",
+        "clinical support services"
+      ]
+    }
+  ]
+}

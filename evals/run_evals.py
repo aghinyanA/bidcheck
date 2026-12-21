@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the BidCheck eval set and print verdict accuracy.
 
-20 fictional tenders, each scored against a segment profile pack.
+26 fictional tenders, each scored against a segment profile pack.
 Expected verdicts in expected.json are the bid-board judgement a human
 would make given that profile, written before running the scorer.
 Accuracy is reported as measured; a failing case is a finding about

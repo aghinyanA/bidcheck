@@ -9,7 +9,7 @@ baseline that behaves like an alert subscription.
 
 ## Method
 
-- **Data:** the 20 fictional eval tenders in [`evals/`](../evals/),
+- **Data:** the 26 fictional eval tenders in [`evals/`](../evals/),
   each scored against a segment profile pack. Expected verdicts
   are the bid-board judgement a human would make given that
   profile, written before running the scorer. `today` is pinned
@@ -35,16 +35,16 @@ baseline that behaves like an alert subscription.
 
 | System | Verdict accuracy | Surfaced as QUALIFY | QUALIFY precision | QUALIFY recall | Noise surfaced |
 |---|---:|---:|---:|---:|---:|
-| BidCheck | 20/20 (100%) | 8 | 100% | 100% | 0 |
-| Keyword alert baseline | 10/20 (50%) | 18 | 44% | 100% | 10 |
+| BidCheck | 26/26 (100%) | 14 | 100% | 100% | 0 |
+| Keyword alert baseline | 16/26 (62%) | 24 | 58% | 100% | 10 |
 
 Reading: the keyword baseline finds everything worth qualifying
-(100% recall, alerts are good at that), but it surfaces 18 of 20
+(100% recall, alerts are good at that), but it surfaces 24 of 26
 notices as matches, 10 of which a bid board would hold or decline:
 exclusion scope, a passed deadline, wrong country, incumbent
 lock-in, heavy eligibility burden, a five-day deadline. That
 noise is the senior reading time BidCheck exists to remove.
-BidCheck surfaces the 8 true QUALIFY cases and puts the rest in
+BidCheck surfaces the 14 true QUALIFY cases and puts the rest in
 HOLD/DECLINE with reasons the board can overrule.
 
 ## Honest limits
@@ -58,7 +58,7 @@ HOLD/DECLINE with reasons the board can overrule.
   (pure keyword/CPV alerting). Commercial alert tools with human
   curation would score better; they also cost senior time or
   subscription fees, which is the trade this tool is about.
-- 20 cases is small. The set grows by adding cases where the
+- 26 cases is small. The set grows by adding cases where the
   scorer and a human disagree; a failing case is a finding, and
   expected verdicts are not edited to inflate accuracy.
 - No live-TED benchmark is claimed here: real shortlists include

@@ -14,7 +14,7 @@ from .ics import render_ics
 from .ted import parse_ted_notice
 from .weekly import render_weekly, sample_results
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 __all__ = [
     "CompanyProfile", "Qualification", "analyse_awards", "assess",
     "extract_offline", "load_awards", "load_profile", "parse_ted_notice",

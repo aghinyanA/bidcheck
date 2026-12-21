@@ -263,9 +263,9 @@ class WeeklyTests(unittest.TestCase):
 class BenchmarkTests(unittest.TestCase):
     def test_benchmark_numbers(self):
         result = run_benchmark(ROOT)
-        self.assertEqual(result["cases"], 20)
-        self.assertEqual(result["bidcheck"]["correct"], 20)
-        self.assertEqual(result["keyword_baseline"]["correct"], 10)
+        self.assertEqual(result["cases"], 26)
+        self.assertEqual(result["bidcheck"]["correct"], 26)
+        self.assertEqual(result["keyword_baseline"]["correct"], 16)
         self.assertEqual(result["keyword_baseline"]["noise_surfaced"], 10)
         self.assertEqual(result["bidcheck"]["noise_surfaced"], 0)
         self.assertGreater(result["bidcheck"]["accuracy"],
@@ -283,16 +283,16 @@ class BenchmarkTests(unittest.TestCase):
     def test_benchmark_doc_matches_measured(self):
         doc = (ROOT / "docs/benchmark.md").read_text()
         result = run_benchmark(ROOT)
-        self.assertIn(f"{result['bidcheck']['correct']}/20", doc)
-        self.assertIn(f"{result['keyword_baseline']['correct']}/20", doc)
+        self.assertIn(f"{result['bidcheck']['correct']}/26", doc)
+        self.assertIn(f"{result['keyword_baseline']['correct']}/26", doc)
         self.assertIn("fictional", doc.lower())
 
 
 class SiteAndDocsTests(unittest.TestCase):
     def test_site_self_contained_and_labelled(self):
-        html = (ROOT / "site/index.html").read_text()
-        js = (ROOT / "site/app.js").read_text()
-        css = (ROOT / "site/style.css").read_text()
+        html = (ROOT / "docs/index.html").read_text()
+        js = (ROOT / "docs/app.js").read_text()
+        css = (ROOT / "docs/style.css").read_text()
         for content in (html, js, css):
             self.assertNotIn("cdn", content.lower())
             self.assertNotIn("googleapis", content.lower())

@@ -1,0 +1,62 @@
+{
+  "_about": "Template profile pack for environmental-services suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Environmental services supplier (segment template - rename me)",
+  "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "PL",
+    "FR",
+    "GB",
+    "IE",
+    "BE",
+    "AT"
+  ],
+  "cpv_codes": [
+    "90000000",
+    "90500000",
+    "90400000",
+    "65100000",
+    "71313000"
+  ],
+  "exclusions": [
+    "hazardous waste disposal",
+    "landfill operation",
+    "oil spill cleanup"
+  ],
+  "products": [
+    {
+      "name": "Waste and recycling services",
+      "keywords": [
+        "waste collection",
+        "waste management",
+        "recycling services",
+        "refuse collection",
+        "waste treatment"
+      ]
+    },
+    {
+      "name": "Water and wastewater",
+      "keywords": [
+        "water distribution",
+        "wastewater treatment",
+        "sewage services",
+        "water supply",
+        "sewer maintenance"
+      ]
+    },
+    {
+      "name": "Environmental consultancy and remediation",
+      "keywords": [
+        "environmental services",
+        "environmental consultancy",
+        "remediation services",
+        "environmental monitoring",
+        "pollution control"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BidCheck for Grok Bot - live demo</title>
-<meta name="description" content="Describe your company. BidCheck builds your profile, searches live TED tenders and early signals matching your products, ranks them by fit, and writes a win guide for the best match.">
+<meta name="description" content="For any supplier selling to governments and public buyers in Europe. Describe your company, BidCheck builds your profile, searches live TED tenders and early signals matching your products, ranks them by fit, and writes a win guide for the best match.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,9 +19,12 @@
 
 <main>
   <section class="hero">
-    <p class="eyebrow">Tender qualification skill for Grok Bot</p>
+    <p class="eyebrow">Tender qualification skill for Grok Bot - any public-sector supplier</p>
     <h1>It watches for projects matching your products.<br>And tells you the best way to win each one.</h1>
-    <p class="lede">Describe your company below. BidCheck builds your profile,
+    <p class="lede">For any supplier selling to governments and public
+    buyers in Europe: construction, healthcare, energy, IT, transport,
+    environmental services - and defence, the flagship example where
+    qualification is hardest. Describe your company below. BidCheck builds your profile,
     searches <strong>live TED tenders</strong> and early signals (planned
     purchases) across Europe, ranks them QUALIFY / HOLD / DECLINE against
     your products, and writes a win guide for the best match. No install,
@@ -31,6 +34,15 @@
 
   <section id="demo" class="panel">
     <h2>1. Describe your company</h2>
+    <p class="note">Quick-pick a segment, or write your own:</p>
+    <div class="chips" role="group" aria-label="Segment quick-pick">
+      <button type="button" class="chip" data-preset="defence">Defence EO/IR</button>
+      <button type="button" class="chip" data-preset="construction">Construction</button>
+      <button type="button" class="chip" data-preset="healthcare">Healthcare</button>
+      <button type="button" class="chip" data-preset="energy">Energy</button>
+      <button type="button" class="chip" data-preset="it">IT</button>
+      <button type="button" class="chip" data-preset="transport">Transport</button>
+    </div>
     <label for="description">Company description</label>
     <textarea id="description" rows="4">We build EO/IR cameras and searchlights for coast guards in Sweden and Norway. We do not sell weapons or ammunition.</textarea>
     <label for="products">Products (comma-separated)</label>

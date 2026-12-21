@@ -1,0 +1,64 @@
+{
+  "_about": "Template profile pack for energy and utilities suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Energy and utilities supplier (segment template - rename me)",
+  "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "PL",
+    "FR",
+    "GB",
+    "IE",
+    "BE",
+    "AT"
+  ],
+  "cpv_codes": [
+    "09300000",
+    "31100000",
+    "31200000",
+    "45251100",
+    "71314000"
+  ],
+  "exclusions": [
+    "fossil fuel extraction",
+    "nuclear fuel",
+    "oil refining"
+  ],
+  "products": [
+    {
+      "name": "Renewable energy systems",
+      "keywords": [
+        "solar power",
+        "solar panels",
+        "photovoltaic",
+        "wind turbine",
+        "wind power",
+        "renewable energy"
+      ]
+    },
+    {
+      "name": "Grid and power equipment",
+      "keywords": [
+        "electricity distribution",
+        "power grid",
+        "substation",
+        "transformer",
+        "switchgear",
+        "grid equipment"
+      ]
+    },
+    {
+      "name": "Energy services",
+      "keywords": [
+        "energy services",
+        "energy efficiency",
+        "power plant construction",
+        "electricity supply",
+        "energy consultancy"
+      ]
+    }
+  ]
+}

@@ -103,3 +103,10 @@ footer {
 }
 a { color: var(--accent); }
 @media (max-width: 640px) { .topbar { padding: 12px 16px; } nav a { margin-left: 12px; } }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+button.chip {
+  background: transparent; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .9rem;
+}
+button.chip:hover, button.chip.active { color: var(--accent); border-color: var(--accent); filter: none; }

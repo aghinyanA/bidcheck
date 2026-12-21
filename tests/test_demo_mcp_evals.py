@@ -145,7 +145,7 @@ class McpTests(unittest.TestCase):
 class EvalTests(unittest.TestCase):
     def test_eval_accuracy_meets_threshold(self):
         results = run_evals()
-        self.assertEqual(len(results), 20)
+        self.assertEqual(len(results), 26)
         misses = [r["id"] for r in results if not r["ok"]]
         self.assertGreaterEqual(
             accuracy(results), ACCURACY_THRESHOLD,

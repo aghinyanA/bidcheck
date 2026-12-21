@@ -1,14 +1,18 @@
 ---
 name: bidcheck
-description: Add BidCheck to a Grok Bot so it watches for projects matching the user's products and tells them the best way to win each one. Builds a profile from a company description, searches live TED tenders and early signals, ranks by fit, writes a win guide per QUALIFY match, and qualifies individual tenders for a bid/no-bid decision. Turns a tender document or TED notice into a structured checklist, a scored fit assessment (QUALIFY / HOLD / DECLINE) against a company profile, an award-history read, and a sourced bid board pack. Use when the user asks whether to bid, wants a tender qualified, runs a weekly tender sweep, or needs a board pack for a bid/no-bid meeting.
+description: Add BidCheck to a Grok Bot so it watches for projects matching the user's products, for any supplier selling to governments and public buyers in Europe (construction, healthcare, energy, IT, transport, environmental services; born in defence, where qualification is hardest) and tells them the best way to win each one. Builds a profile from a company description, searches live TED tenders and early signals, ranks by fit, writes a win guide per QUALIFY match, and qualifies individual tenders for a bid/no-bid decision. Turns a tender document or TED notice into a structured checklist, a scored fit assessment (QUALIFY / HOLD / DECLINE) against a company profile, an award-history read, and a sourced bid board pack. Use when the user asks whether to bid, wants a tender qualified, runs a weekly tender sweep, or needs a board pack for a bid/no-bid meeting.
 ---
 
 # BidCheck: tender qualification skill
 
 BidCheck is a zero-dependency Python CLI (3.10+, standard library only).
 Copy this file into your agent's skill set and point it at a checkout of
-the BidCheck repository. The agent prepares analysis; the human makes
-the bid/no-bid call.
+the BidCheck repository. For any supplier selling to governments and public buyers in
+Europe; born in defence, where qualification is hardest. TED
+covers all sectors above the EU thresholds, so the same skill
+serves construction, healthcare, energy, IT, transport and
+environmental suppliers. The agent prepares analysis; the human
+makes the bid/no-bid call.
 
 ## When to use
 
@@ -53,7 +57,7 @@ bidcheck tender.md --offline --profile profile.json --awards awards.json --win-g
 # BidCheck Weekly: dated report (top QUALIFY + win-guide summaries,
 # early signals, declines with reasons, coverage note) + calendar file
 bidcheck weekly --profile profile.json --out reports/ --ics deadlines.ics
-bidcheck weekly --segment eo-ir-supplier --out reports/
+bidcheck weekly --segment eo-ir-supplier --out reports/   # or construction-infrastructure, healthcare-medtech, energy-utilities, it-software-public-sector, transport-logistics, environmental-services
 bidcheck weekly --offline-sample --out reports/   # fictional, labelled SAMPLE
 
 # Deadline calendar events on any qualify/search/weekly run

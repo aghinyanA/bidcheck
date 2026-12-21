@@ -109,6 +109,74 @@ SEGMENTS: dict[str, dict] = {
             "building maintenance",
         ],
     },
+    "construction-infrastructure": {
+        "triggers": [
+            "construction", "bridge", "road construction", "roadworks",
+            "civil engineering", "infrastructure construction", "building works",
+            "renovation", "refurbishment",
+        ],
+        "cpv": ["45000000", "45200000", "45230000", "71500000"],
+        "keywords": [
+            "construction works", "road construction", "bridge construction",
+            "civil engineering works", "building construction",
+        ],
+    },
+    "healthcare-medtech": {
+        "triggers": [
+            "hospital", "medical device", "medtech", "medical equipment",
+            "healthcare", "clinical", "diagnostic equipment", "patient monitoring",
+        ],
+        "cpv": ["33100000", "33600000", "85100000", "50420000"],
+        "keywords": [
+            "medical equipment", "medical device", "hospital equipment",
+            "healthcare services", "medical supplies",
+        ],
+    },
+    "energy-utilities": {
+        "triggers": [
+            "solar", "wind turbine", "wind power", "renewable energy",
+            "power grid", "grid", "substation", "electricity distribution",
+            "energy efficiency", "photovoltaic",
+        ],
+        "cpv": ["09300000", "31100000", "31200000", "45251100"],
+        "keywords": [
+            "renewable energy", "solar power", "wind power",
+            "electricity distribution", "energy services",
+        ],
+    },
+    "it-software-public-sector": {
+        "triggers": [
+            "software", "saas", "cloud", "it services", "digital services",
+            "case management system", "data platform", "systems integration",
+        ],
+        "cpv": ["48000000", "72000000", "72200000", "72300000"],
+        "keywords": [
+            "software platform", "cloud software", "it services",
+            "information system", "data services",
+        ],
+    },
+    "transport-logistics": {
+        "triggers": [
+            "bus", "buses", "rail", "train", "tram", "public transport",
+            "logistics", "fleet management", "rolling stock",
+        ],
+        "cpv": ["34000000", "34100000", "34600000", "60100000"],
+        "keywords": [
+            "public transport", "bus services", "rail transport services",
+            "logistics services", "vehicle supply",
+        ],
+    },
+    "environmental-services": {
+        "triggers": [
+            "waste", "recycling", "wastewater", "sewage", "water supply",
+            "water distribution", "environmental services", "remediation",
+        ],
+        "cpv": ["90000000", "90500000", "90400000", "65100000"],
+        "keywords": [
+            "waste management", "recycling services", "wastewater treatment",
+            "water distribution", "environmental services",
+        ],
+    },
     "sensors-radar": {
         "triggers": [
             "radar", "sensor", "lidar", "sonar", "detection system",
@@ -127,7 +195,7 @@ SEGMENTS: dict[str, dict] = {
     },
     "software-it": {
         "triggers": [
-            "software", "saas", "platform", "data analytics",
+            "platform", "data analytics",
             "command and control", "c2 system",
         ],
         "cpv": ["48000000", "72200000", "72300000"],

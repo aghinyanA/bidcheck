@@ -4,7 +4,7 @@
 
 **Add BidCheck to your Grok Bot: it watches for projects matching your products and tells you the best way to win each one.**
 
-A tender-qualification skill any Grok Bot user can run. Describe your company, BidCheck builds your profile, searches live TED tenders and early signals (planned purchases) matching your products, ranks them by fit, and for every QUALIFY match writes a win guide: best route to win, positioning, incumbent counter-strategy, clarification questions, teaming gaps, evidence checklist, backward timeline, walk-away triggers.
+A tender-qualification skill any Grok Bot user can run, for any supplier selling to governments and public buyers in Europe. Born in defence, where qualification is hardest; the same reading, scoring and win-guide discipline applies to construction, healthcare, energy, IT, transport and environmental services. Describe your company, BidCheck builds your profile, searches live TED tenders and early signals (planned purchases) matching your products, ranks them by fit, and for every QUALIFY match writes a win guide: best route to win, positioning, incumbent counter-strategy, clarification questions, teaming gaps, evidence checklist, backward timeline, walk-away triggers.
 
 BidCheck reads a tender document (Markdown, plain text, a text-based PDF,
 or a TED notice saved as JSON/XML) and produces a structured qualification
@@ -49,13 +49,31 @@ the demo is reproducible (pass `--today` to move it).
 
 **Who it is for**
 
-- **Defence and critical-infrastructure suppliers** who receive more
-  notices than senior people can read and need a defensible qualify /
-  hold / decline call on each one.
+- **Any supplier selling to governments and public buyers in
+  Europe** - construction, healthcare, energy, IT, transport,
+  environmental services - who receives more notices than senior
+  people can read and needs a defensible qualify / hold / decline
+  call on each one.
+- **Defence and critical-infrastructure suppliers**, the flagship
+  segment BidCheck was born in, where clearance, export terms and
+  incumbency make qualification hardest.
 - **Bid managers** who want the first hour of every bid decision done
   before the meeting, deadlines and red flags already listed.
 - **Grok Bot builders** who want a ready-made qualification step for a
   tender-watch agent: weekly sweep in, ranked shortlist out.
+
+**The market: every public buyer in Europe, not only defence.**
+TED (Tenders Electronic Daily) publishes contract notices, award
+notices and prior information notices for **all sectors** above the
+EU thresholds - construction, healthcare, energy, IT, transport,
+environmental services, defence and the rest - for every EU/EEA
+country. The qualification problem is the same everywhere: too many
+notices, senior time scarce, incumbency and eligibility buried in
+the documents. BidCheck was born in defence, where qualification is
+hardest (clearance, export terms, platform routes), and the same
+engine now ships segment packs for the bigger public-sector fields.
+National portals below the EU thresholds are not covered yet; that
+is stated, not hidden.
 
 **Live demo:** [aghinyana.github.io/bidcheck](https://aghinyana.github.io/bidcheck/)
 - describe your company in the browser, BidCheck builds the profile,
@@ -68,7 +86,7 @@ fictional results, clearly labelled DEMO DATA.)
 
 **Start here**
 
-- [`site/`](site/): the live demo page (vanilla HTML/CSS/JS, no
+- [`docs/index.html`](docs/index.html): the live demo page (vanilla HTML/CSS/JS, no
   dependencies, no CDNs).
 - [`docs/agent-team.md`](docs/agent-team.md): run BidCheck as a
   four-role agent team - Scout, Analyst, Red Team, Coach.
@@ -86,14 +104,15 @@ fictional results, clearly labelled DEMO DATA.)
   output, key by key.
 - [`docs/mcp.md`](docs/mcp.md): run BidCheck as an MCP server so any
   agent host can call it as a tool (`bidcheck mcp`).
-- [`profiles/`](profiles/): segment profile packs (EO/IR, C-UAS,
-  naval, cyber, facilities). Pick one, edit the keywords, score.
-- [`evals/`](evals/): 20 fictional tenders with expected verdicts;
+- [`profiles/`](profiles/): segment profile packs (defence EO/IR,
+  C-UAS, naval, cyber, facilities, plus construction, healthcare,
+  energy, IT, transport, environmental). Pick one, edit keywords, score.
+- [`evals/`](evals/): 26 fictional tenders with expected verdicts;
   `python3 evals/run_evals.py` prints measured accuracy.
 
 ## WOW batch: demo page, weekly report, agent team
 
-- **Live demo page** ([`site/`](site/), placeholder URL
+- **Live demo page** ([`docs/index.html`](docs/index.html),
   https://aghinyana.github.io/bidcheck/ once GitHub Pages is enabled
   for the repo, Settings -> Pages -> deploy from branch, folder
   `/docs`): company description in, profile built in the browser,
@@ -125,9 +144,9 @@ fictional results, clearly labelled DEMO DATA.)
   HOLD feedback recorded but never tuned on), so the filter learns
   only from dated human judgement.
 - **Benchmark** ([`docs/benchmark.md`](docs/benchmark.md),
-  `bidcheck benchmark`): on the 20-case fictional eval set,
-  BidCheck scores 20/20 verdict accuracy with 0 noise surfaced;
-  a keyword-alert baseline scores 10/20 and surfaces 10 notices a
+  `bidcheck benchmark`): on the 26-case fictional eval set,
+  BidCheck scores 26/26 verdict accuracy with 0 noise surfaced;
+  a keyword-alert baseline scores 16/26 and surfaces 10 notices a
   bid board would hold or decline. Honest label: fictional
   regression set, not field accuracy.
 
@@ -388,7 +407,7 @@ included. Verdicts remain a qualification aid, not a prediction.
 
 ## Segment profile packs
 
-Nobody should write a profile from scratch. `profiles/` ships five
+Nobody should write a profile from scratch. `profiles/` ships eleven
 segment templates; pick the closest, rename the company, edit the
 product keywords to your catalogue, trim the countries to your
 markets, and keep the exclusions honest:
@@ -400,6 +419,12 @@ markets, and keep the exclusions honest:
 | `profiles/naval-systems.json` | Vessel systems, naval sensors, refit and support |
 | `profiles/cyber-security.json` | SOC services, security consulting, security software |
 | `profiles/facilities-services.json` | Facilities management, cleaning, building maintenance |
+| `profiles/construction-infrastructure.json` | Road/bridge construction, buildings, design services |
+| `profiles/healthcare-medtech.json` | Medical devices, consumables, healthcare services |
+| `profiles/energy-utilities.json` | Solar/wind, grid equipment, energy services |
+| `profiles/it-software-public-sector.json` | SaaS platforms, IT services, data infrastructure |
+| `profiles/transport-logistics.json` | Buses, rolling stock, transport and logistics services |
+| `profiles/environmental-services.json` | Waste/recycling, water/wastewater, remediation |
 
 ```bash
 bidcheck tender.md --offline --profile profiles/eo-ir-supplier.json --board-pack
@@ -438,7 +463,7 @@ the tool descriptions. Config snippet and tool reference:
 
 ## Eval set
 
-`evals/` holds 20 fictional tenders (strong fit, exclusion,
+`evals/` holds 26 fictional tenders (strong fit per segment, exclusion,
 incumbent lock-in, clearance flag, past deadline, wrong country,
 adjacent fit, integrator and platform routes, heavy eligibility
 burden, short deadline), each scored against a segment profile pack.
@@ -449,7 +474,7 @@ that profile. Run it:
 python3 evals/run_evals.py
 ```
 
-Current measured accuracy: **20/20 (100%)** on this fictional set,
+Current measured accuracy: **26/26 (100%)** on this fictional set,
 with a test asserting at least 85%. Treat it as a regression set that
 keeps scoring honest when rules change, not as field accuracy on real
 tenders; the cases were written to cover the decision shapes a bid
@@ -487,7 +512,7 @@ tender.md / .txt / .pdf        TED notice .json / .xml
   calendar export          ics.py        deadline events, 7d/48h reminders
   why-not register         feedback.py   agree/disagree -> keyword weights
   benchmark                benchmark.py  vs keyword-alert baseline
-  live demo page           site/         vanilla JS, TED fetch, DEMO DATA fallback
+  live demo page           docs/         vanilla JS, TED fetch, DEMO DATA fallback
 ```
 
 Design choices:
@@ -511,12 +536,12 @@ Design choices:
 python3 -m unittest discover -s tests -v
 ```
 
-102 tests, no network in tests (TED/Grok calls are mocked), no API key: offline extraction against the sample
+108 tests, no network in tests (TED/Grok calls are mocked), no API key: offline extraction against the sample
 tender, deadline parsing and countdowns, TED JSON/XML import, profile
 scoring and verdicts (including the exclusion, past-deadline, no-fit
 and short-deadline caps), award-history analysis, board pack rendering,
 CLI markdown/JSON modes, the zero-setup demo, segment profile packs,
-the MCP server (in-process JSON-RPC), the 20-case eval set at 85%+
+the MCP server (in-process JSON-RPC), the 26-case eval set at 85%+
 accuracy, profile building from a description, TED query building /
 notice parsing / ranking / error paths with mocked network, clean
 failure without a key, win-guide sections/sources/missing-data
@@ -543,11 +568,14 @@ fixture. CI runs the suite on Python 3.11 and 3.12.
       qualify new notices with BidCheck, deliver a ranked shortlist
       (docs/grok-bot.md, SKILL.md, examples/grok_bot_prompts.md)
 - [x] Zero-setup demo (`bidcheck demo`), segment profile packs,
-      MCP server for agent hosts, 20-case eval set
-- [x] Live demo page (site/), BidCheck Weekly report generator,
+      MCP server for agent hosts, 26-case eval set
+- [x] Live demo page (docs/), BidCheck Weekly report generator,
       agent-team recipe (Scout/Analyst/Red Team/Coach), calendar
       export (.ics), why-not feedback register, keyword-baseline
       benchmark
+- [x] Beyond defence (v0.7.0): construction, healthcare, energy,
+      IT, transport and environmental segment packs, profile-builder
+      dictionary, demo quick-pick chips, 26-case eval set
 - [ ] OCR path for scanned PDFs
 
 ## Status and honesty note

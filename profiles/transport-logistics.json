@@ -1,0 +1,63 @@
+{
+  "_about": "Template profile pack for transport and logistics suppliers. Edit product keywords to your catalogue, trim countries to your markets, keep exclusions honest.",
+  "company": "Transport and logistics supplier (segment template - rename me)",
+  "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "DE",
+    "NL",
+    "PL",
+    "FR",
+    "GB",
+    "IE",
+    "BE",
+    "AT"
+  ],
+  "cpv_codes": [
+    "34000000",
+    "34100000",
+    "34600000",
+    "60100000",
+    "60200000"
+  ],
+  "exclusions": [
+    "air freight",
+    "hazardous waste transport",
+    "passenger shipping"
+  ],
+  "products": [
+    {
+      "name": "Vehicles and rolling stock",
+      "keywords": [
+        "electric bus",
+        "buses",
+        "railway rolling stock",
+        "trains",
+        "trams",
+        "vehicle supply"
+      ]
+    },
+    {
+      "name": "Public transport services",
+      "keywords": [
+        "bus services",
+        "public transport",
+        "rail transport services",
+        "passenger transport",
+        "transport services"
+      ]
+    },
+    {
+      "name": "Logistics and fleet support",
+      "keywords": [
+        "logistics services",
+        "fleet management",
+        "vehicle maintenance",
+        "freight transport",
+        "distribution services"
+      ]
+    }
+  ]
+}
