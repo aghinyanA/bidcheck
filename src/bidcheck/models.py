@@ -16,6 +16,10 @@ class Qualification:
     days_to_deadline: int | None = None
     days_to_clarification_deadline: int | None = None
     reference: str | None = None
+    country: str | None = None
+    cpv_codes: list[str] = field(default_factory=list)
+    # Full source text, kept for scoring/citations; never serialised.
+    document_text: str = field(default="", repr=False)
     eligibility_requirements: list[str] = field(default_factory=list)
     mandatory_documents: list[str] = field(default_factory=list)
     evaluation_criteria: list[str] = field(default_factory=list)
@@ -24,7 +28,9 @@ class Qualification:
     source_mode: str = "offline"
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        data = asdict(self)
+        data.pop("document_text", None)
+        return data
 
     @classmethod
     def from_dict(cls, data: dict, source_mode: str = "grok") -> "Qualification":
@@ -44,6 +50,8 @@ class Qualification:
             deadline=text("deadline"),
             clarification_deadline=text("clarification_deadline"),
             reference=text("reference"),
+            country=text("country"),
+            cpv_codes=items("cpv_codes"),
             eligibility_requirements=items("eligibility_requirements"),
             mandatory_documents=items("mandatory_documents"),
             evaluation_criteria=items("evaluation_criteria"),

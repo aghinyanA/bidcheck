@@ -5,6 +5,8 @@
 
 Buyer: Port of Northhaven Authority (fictional)
 Reference: PNA-2027-014
+Country: Norway
+CPV: 50232100
 Submission deadline: 2027-03-15 12:00
 Clarification questions deadline: 2027-02-22 12:00
 

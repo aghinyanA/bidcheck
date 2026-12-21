@@ -1,0 +1,39 @@
+[
+  {
+    "buyer": "Port of Northhaven Authority (fictional)",
+    "winner": "BrightQuay Services AS (fictional)",
+    "title": "Harbour lighting maintenance, ferry terminals",
+    "award_date": "2021-04-01",
+    "value": 1320000,
+    "currency": "EUR",
+    "duration_years": 3
+  },
+  {
+    "buyer": "Port of Northhaven Authority (fictional)",
+    "winner": "BrightQuay Services AS (fictional)",
+    "title": "Harbour lighting maintenance, ferry terminals",
+    "award_date": "2024-04-01",
+    "value": 1450000,
+    "currency": "EUR",
+    "duration_years": 3,
+    "contract_end": "2027-03-31"
+  },
+  {
+    "buyer": "Port of Northhaven Authority (fictional)",
+    "winner": "HarbourWorks Ltd (fictional)",
+    "title": "Quay lighting upgrade, Terminal 2",
+    "award_date": "2023-09-15",
+    "value": 1,
+    "currency": "EUR",
+    "duration_years": 1
+  },
+  {
+    "buyer": "City of Exampleton (fictional)",
+    "winner": "BrightQuay Services AS (fictional)",
+    "title": "Street lighting maintenance",
+    "award_date": "2025-01-20",
+    "value": 890000,
+    "currency": "EUR",
+    "duration_years": 4
+  }
+]

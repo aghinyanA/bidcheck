@@ -31,6 +31,7 @@ _LABELS = {
         "last date for clarification questions",
     ),
     "reference": ("reference", "tender reference", "procurement reference", "case number", "ref"),
+    "country": ("country", "buyer country", "place of performance", "location country"),
 }
 
 _SECTIONS = {
@@ -167,6 +168,11 @@ def extract_offline(text: str) -> Qualification:
                 if found:
                     result.clarification_deadline = found.group(1)
                     break
+
+    result.document_text = text
+    result.cpv_codes = sorted(
+        {m.group(0).replace("-", "")[:8] for m in re.finditer(r"\b\d{8}(?:-\d)?\b", text)}
+    )
 
     lowered = text.lower()
     for keyword, flag in _RED_FLAGS:

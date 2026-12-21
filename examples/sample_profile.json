@@ -1,0 +1,16 @@
+{
+  "company": "Northlight Coastal Systems (fictional)",
+  "products": [
+    {
+      "name": "Harbour lighting maintenance",
+      "keywords": ["harbour lighting", "lighting maintenance", "ferry terminal", "quay lighting", "navigation lights"]
+    },
+    {
+      "name": "Coastal sensor systems",
+      "keywords": ["coastal sensor", "harbour surveillance", "vessel detection", "perimeter sensor"]
+    }
+  ],
+  "cpv_codes": ["50232100", "34993000", "35125100"],
+  "countries": ["NO", "SE", "DK", "FI"],
+  "exclusions": ["weapon", "ammunition", "explosives"]
+}

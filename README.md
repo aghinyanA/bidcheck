@@ -12,10 +12,12 @@ requirements, mandatory documents, evaluation criteria, commercial/legal
 red flags, and the go/no-go questions that must be answered before anyone
 starts writing a bid.
 
-It is the open-source core of a tender qualification workflow built by a
-procurement practitioner: the first hour of every bid decision is usually
-spent re-reading the same document to extract the same seven things.
-BidCheck does that hour in seconds, and leaves the judgement to humans.
+It is the open-source core of [Pursignia](https://pursignia.com), a
+bid/no-bid desk for European defence and critical-infrastructure
+suppliers, built by a procurement practitioner: the first hour of every
+bid decision is usually spent re-reading the same document to extract
+the same seven things. BidCheck does that hour in seconds, scores the
+fit against your company profile, and leaves the judgement to humans.
 
 ## Three ways in, one checklist out
 
@@ -66,6 +68,18 @@ bidcheck tender.md --format json -o qualification.json
 
 # Choose a model (default: $XAI_MODEL, else grok-4)
 bidcheck tender.md --grok --model grok-4
+
+# Score fit against your company profile (products, CPV, countries, exclusions)
+bidcheck examples/sample_tender.md --offline --profile examples/sample_profile.json
+
+# Add award history: who won this buyer's similar tenders before
+bidcheck examples/sample_tender.md --offline \
+  --profile examples/sample_profile.json --awards examples/sample_awards.json
+
+# Bid board pack for the bid/no-bid meeting, every claim sourced
+bidcheck examples/sample_tender.md --offline --today 2026-12-21 \
+  --profile examples/sample_profile.json --awards examples/sample_awards.json \
+  --board-pack -o board-pack.md
 ```
 
 Environment variables: `XAI_API_KEY` (required for Grok mode),
@@ -132,6 +146,77 @@ fictional sample tender in this repo produces (countdowns are relative to
 - [ ] Has legal/finance reviewed each red flag above, and is any of them a hard no?
 ```
 
+## Fit scoring: QUALIFY / HOLD / DECLINE
+
+With `--profile`, BidCheck scores the tender against your company the
+way a bid board would: six weighted dimensions, each 0-100 with a
+plain-language rationale. The profile is a small JSON file you own
+(products with keywords, CPV codes, countries, exclusion keywords);
+see `examples/sample_profile.json`.
+
+| Dimension | Weight | What it reads |
+|---|---:|---|
+| Product fit | 30% | Product keyword matches, CPV exact/group match. Also names the product touched and the fit level: Fit / Partial / Adjacent. |
+| Market / country fit | 15% | Buyer country against your market list. |
+| Eligibility burden | 15% | Requirements, mandatory documents, heavy signals (turnover, insurance, references, bonds). Higher score = lighter burden. |
+| Timing | 15% | Days to submission and clarification deadlines. |
+| Competition / incumbency | 10% | Award history (`--awards`): repeat winner, contestability. Falls back to incumbency signals in the text. |
+| Strategic value | 15% | Framework, duration, extension and reference-value signals. |
+
+Verdict from the weighted total: **QUALIFY** at 65+, **HOLD** at 45-64,
+**DECLINE** below 45, each with a one-line reason. Two hard rules:
+
+- An **exclusion keyword** match caps the total at 25, whatever the fit.
+  Exclusions are the tenders you never bid on, decided in advance.
+- **Clearance, export, ITAR and dual-use terms are flagged as questions**
+  for the review, never concluded by the tool.
+
+Route to market is assessed with the fit: **direct**, **through platform
+builder**, or **through integrator**, with the signal that decided it.
+
+The score is a qualification aid for the bid/no-bid discussion. It is
+**not a prediction of award**: it says how well the tender fits this
+company and how much friction stands in the way, nothing more.
+
+Sample verdict on the fictional tender, profile and award history in
+this repo (`--today 2026-12-21`):
+
+```markdown
+## Fit assessment: QUALIFY (74/100)
+
+Fit product fit via direct route, with time to bid. Product: Harbour
+lighting maintenance (Fit); route to market: direct.
+
+| Dimension | Score | Weight | Rationale |
+|---|---:|---:|---|
+| Product fit | 88/100 | 30% | 3 keyword(s) matched; CPV 50232100 matches the profile exactly. |
+| Market / country fit | 90/100 | 15% | Buyer country NO is in the profile's market list. |
+| Eligibility burden | 39/100 | 15% | 5 requirements, 5 documents; turnover, insurance, references, 24/7 signals. |
+| Timing | 90/100 | 15% | 84 day(s) to the submission deadline. |
+| Competition / incumbency | 35/100 | 10% | Repeat winner took 2 of 3 recorded awards from this buyer. |
+| Strategic value | 74/100 | 15% | Framework agreement, extension, initial term. |
+```
+
+Note the shape of that verdict: qualify, but the board pack still puts
+the entrenched incumbent and the eligibility burden on the table.
+
+## Award history and the bid board pack
+
+`--awards awards.json` reads a list you maintain from award notices:
+buyer, winner, title, award date, value, duration. BidCheck reports who
+won this buyer's similar tenders, detects a repeat winner, and estimates
+the re-tender window (latest contract end minus 6-12 months). Values
+under 100 are treated as **not published**, because buyers sometimes
+record a nominal 1 instead of the real value. See
+`examples/sample_awards.json` (fictional).
+
+`--board-pack` renders the document the bid/no-bid meeting reads:
+Opportunity summary; Fit and route to market; Questions for the tender
+documents; Competitive read; Timing; Open questions for review. Every
+claim carries its source where feasible (extraction field, document
+line, profile, or awards file); anything missing is labelled not found,
+never filled in.
+
 ## Architecture
 
 ```
@@ -149,8 +234,12 @@ tender.md / .txt / .pdf        TED notice .json / .xml
         v
   apply_countdowns()       dates.py   deadline + clarification countdowns
         |
+        +-- assess()           scoring.py  six dimensions, verdict, route
+        |     ^ profile.json   profile.py  products, CPV, countries, exclusions
+        |     ^ awards.json    awards.py   repeat winner, re-tender window
         v
   render_markdown/json     render.py
+  render_board_pack()      boardpack.py  sourced pack for the bid board
 ```
 
 Design choices:
@@ -174,10 +263,12 @@ Design choices:
 python3 -m unittest discover -s tests -v
 ```
 
-28 tests, no network, no API key: offline extraction against the sample
-tender, deadline parsing and countdowns, TED JSON/XML import, CLI
-markdown/JSON modes, clean failure without a key, and PDF text extraction
-on a generated fixture. CI runs the suite on Python 3.11 and 3.12.
+47 tests, no network, no API key: offline extraction against the sample
+tender, deadline parsing and countdowns, TED JSON/XML import, profile
+scoring and verdicts (including the exclusion cap), award-history
+analysis, board pack rendering, CLI markdown/JSON modes, clean failure
+without a key, and PDF text extraction on a generated fixture. CI runs
+the suite on Python 3.11 and 3.12.
 
 ## Roadmap
 
@@ -186,8 +277,10 @@ on a generated fixture. CI runs the suite on Python 3.11 and 3.12.
 - [x] TED (Tenders Electronic Daily) notice import from a local JSON/XML file
 - [ ] TED notice fetch by publication number (network)
 - [x] Deadline countdown and clarification-question deadline tracking
-- [ ] Company profile matching: score eligibility requirements against a
-      stored capability profile (turnover, insurance, references)
+- [x] Company profile matching: six-dimension fit scoring against a
+      stored profile (products, CPV, countries, exclusions)
+- [x] Award history: repeat-winner detection and re-tender window
+- [x] Bid board pack: sourced one-document pack for the bid/no-bid meeting
 - [ ] Weekly tender sweep agent: watch sources, qualify new notices with
       BidCheck, deliver a ranked shortlist
 - [ ] OCR path for scanned PDFs
@@ -196,8 +289,10 @@ on a generated fixture. CI runs the suite on Python 3.11 and 3.12.
 
 Early, small, and real: the offline engine is heuristic and will miss
 requirements hidden in prose; the Grok engine is the serious path for real
-documents. The sample tender is fictional. No real tender, buyer, or bid
-data is included in this repository.
+documents. Scoring is deterministic keyword/CPV matching against your
+profile, not a model of win probability. The sample tender, profile and
+award history are fictional. No real tender, buyer, or bid data is
+included in this repository.
 
 ## License
 
@@ -205,7 +300,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## About the builder
 
-BidCheck is the open-source core of **Pursignia**, a tender and bid
+BidCheck is the open-source core of **[Pursignia](https://pursignia.com)**, a tender and bid
 qualification product for defence and critical-infrastructure suppliers,
 built by Armen Aghinyan (Stockholm), who has 16+ years in defence and
 government procurement on the supplier side. The Pursignia application

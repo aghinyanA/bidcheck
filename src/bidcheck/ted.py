@@ -142,6 +142,16 @@ def _from_json(data: dict) -> Qualification:
         fields,
         ("clarificationdeadline", "deadlineforquestions", "questionsdeadline"),
     )
+    q.country = _pick(fields, ("buyercountry", "country", "placeofperformancecountry"))
+    q.cpv_codes = sorted(
+        {
+            re.sub(r"\D", "", item)[:8]
+            for item in _pick_items(
+                fields, ("classificationcpv", "cpvcode", "cpvcodes", "maincpv")
+            )
+            if len(re.sub(r"\D", "", item)) >= 8
+        }
+    )
     q.eligibility_requirements = _pick_items(
         fields,
         ("selectioncriteria", "eligibilityrequirements", "qualificationrequirements"),
@@ -245,6 +255,16 @@ def _from_xml(text: str) -> Qualification:
         root,
         ("ClarificationDeadline", "QuestionsDeadline", "DeadlineForQuestions"),
     )
+    q.country = _nested_text(root, "ContractingParty", ("CountryCode", "Country")) or _first_text(
+        root, ("BuyerCountry", "CountryCode")
+    )
+    q.cpv_codes = sorted(
+        {
+            re.sub(r"\D", "", elem.text or "")[:8]
+            for elem in _find_all(root, "ItemClassificationCode")
+            if len(re.sub(r"\D", "", elem.text or "")) >= 8
+        }
+    )
     q.eligibility_requirements = _section_items(
         root, ("SelectionCriteria", "EligibilityRequirement")
     )
@@ -264,6 +284,7 @@ def _from_xml(text: str) -> Qualification:
 # -------------------------------------------------------------- shared ---
 
 def _finish(q: Qualification, blob: str) -> None:
+    q.document_text = blob
     lowered = blob.lower()
     for keyword, flag in _RED_FLAGS:
         if keyword in lowered and flag not in q.risks_red_flags:
