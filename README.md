@@ -61,8 +61,8 @@ the demo is reproducible (pass `--today` to move it).
 - describe your company in the browser, BidCheck builds the profile,
 searches live TED, ranks matches, shows early signals and a win guide
 for the top match. (GitHub Pages must be enabled for this repo,
-Settings -> Pages -> deploy from branch, folder `/site`; until then
-open [`site/index.html`](site/index.html) locally. If the TED API is
+Settings -> Pages -> deploy from branch, folder `/docs`; until then
+open [`docs/index.html`](docs/index.html) locally. If the TED API is
 unreachable from your browser, the page falls back to embedded
 fictional results, clearly labelled DEMO DATA.)
 
@@ -96,7 +96,7 @@ fictional results, clearly labelled DEMO DATA.)
 - **Live demo page** ([`site/`](site/), placeholder URL
   https://aghinyana.github.io/bidcheck/ once GitHub Pages is enabled
   for the repo, Settings -> Pages -> deploy from branch, folder
-  `/site`): company description in, profile built in the browser,
+  `/docs`): company description in, profile built in the browser,
   live TED search, ranked matches with verdict badges, early
   signals, declines with reasons, matches-by-country summary, and a
   win guide for the top match. Vanilla HTML/CSS/JS, self-contained,

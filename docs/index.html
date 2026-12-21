@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidCheck for Grok Bot - live demo</title>
+<meta name="description" content="Describe your company. BidCheck builds your profile, searches live TED tenders and early signals matching your products, ranks them by fit, and writes a win guide for the best match.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">BC</span> BidCheck <span class="brand-sub">for Grok Bot</span></div>
+  <nav>
+    <a href="#demo">Live demo</a>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/aghinyanA/bidcheck">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Tender qualification skill for Grok Bot</p>
+    <h1>It watches for projects matching your products.<br>And tells you the best way to win each one.</h1>
+    <p class="lede">Describe your company below. BidCheck builds your profile,
+    searches <strong>live TED tenders</strong> and early signals (planned
+    purchases) across Europe, ranks them QUALIFY / HOLD / DECLINE against
+    your products, and writes a win guide for the best match. No install,
+    no account. Your description never leaves this page except as search
+    terms sent to the public TED API.</p>
+  </section>
+
+  <section id="demo" class="panel">
+    <h2>1. Describe your company</h2>
+    <label for="description">Company description</label>
+    <textarea id="description" rows="4">We build EO/IR cameras and searchlights for coast guards in Sweden and Norway. We do not sell weapons or ammunition.</textarea>
+    <label for="products">Products (comma-separated)</label>
+    <input id="products" type="text" value="EO/IR cameras, searchlights">
+    <div class="row">
+      <label class="inline" for="days">Search window
+        <select id="days">
+          <option value="14">14 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="60">60 days</option>
+          <option value="90">90 days</option>
+        </select>
+      </label>
+      <button id="run" type="button">Build profile &amp; search TED</button>
+      <button id="sample" type="button" class="ghost">Use sample data instead</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <div id="profile-out" class="profile-out" hidden>
+      <h3>Profile BidCheck built (review before trusting it)</h3>
+      <div id="profile-body"></div>
+    </div>
+  </section>
+
+  <section id="results" class="panel" hidden>
+    <h2>2. Ranked matches <span id="data-badge" class="badge"></span></h2>
+    <p id="results-note" class="note"></p>
+    <div id="country-summary"></div>
+    <div id="matches"></div>
+    <h3>Early signals: position before the notice</h3>
+    <p class="note">Prior information notices are planned purchases, not
+    tenders yet. This is the window to be known before the contract
+    notice lands.</p>
+    <div id="early"></div>
+    <h3>Why-not register: declines with reasons</h3>
+    <p class="note">The filter stays visible. Every decline says why.</p>
+    <div id="declines"></div>
+  </section>
+
+  <section id="winguide" class="panel" hidden>
+    <h2>3. Win guide for the top match</h2>
+    <div id="winguide-body"></div>
+  </section>
+
+  <section id="how" class="panel">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Describe.</strong> One paragraph plus your products.
+      BidCheck infers buyer-language keywords, CPV divisions, markets,
+      and exclusions only from explicit statements ("we do not sell X")
+      - never invented.</li>
+      <li><strong>Search.</strong> Live query to the public TED Search API
+      (api.ted.europa.eu), contract notices plus prior information
+      notices for early signals.</li>
+      <li><strong>Rank.</strong> Deterministic fit scoring in your browser:
+      product keywords, CPV, country, timing, exclusion caps. The full
+      tool scores six weighted dimensions with rationales.</li>
+      <li><strong>Win.</strong> Route to market, positioning, clarification
+      questions, backward timeline, walk-away triggers.</li>
+    </ol>
+    <p class="note">Safety rules, same as the skill: BidCheck never submits
+    a bid, never contacts a buyer, flags clearance/export terms as
+    questions, and the verdict is a qualification aid, not a prediction
+    of award. If the TED API cannot be reached from your browser, this
+    page falls back to embedded fictional results, clearly labelled
+    DEMO DATA.</p>
+    <p>Add it to your Grok Bot: copy
+    <a href="https://github.com/aghinyanA/bidcheck/blob/main/SKILL.md">SKILL.md</a>
+    into your bot's skill set, or run the zero-dependency CLI:
+    <code>bidcheck demo</code>, <code>bidcheck weekly --segment eo-ir-supplier</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>BidCheck is open source (MIT), the public qualification engine of
+  <a href="https://pursignia.com">Pursignia</a>. Sample notices on this
+  page are fictional. Live results come from TED, the EU's public
+  procurement portal; verify scope and deadline on the notice itself.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
