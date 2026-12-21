@@ -1,5 +1,7 @@
 # BidCheck for Grok Bot users
 
+**Add BidCheck to your Grok Bot: it watches for projects matching your products and tells you the best way to win each one.**
+
 BidCheck is a small, zero-dependency CLI that turns a tender document
 into a bid/no-bid qualification checklist, a scored fit assessment
 against your company profile, and a sourced pack for the bid board.
@@ -29,10 +31,47 @@ root, and the machine-readable output is documented in
   safety rules (never submit, never contact the buyer) already written
   into the skill.
 
+## The user journey: describe, build, search
+
+Onboarding is three steps, and your bot can run all of them:
+
+1. **Describe.** The user pastes a company description and product
+   list: "Here is my company description... build my profile and find
+   matching tenders and early signals."
+2. **Build.** The bot runs `bidcheck profile build` and shows the
+   draft profile plus the inferred/check lists. The user corrects
+   keywords, countries and exclusions before anything searches.
+3. **Search and win.** The bot runs `bidcheck search
+   --early-signals` weekly and delivers the ranked shortlist:
+   QUALIFY/HOLD/DECLINE tenders with deadlines and TED links, plus
+   planned purchases (prior information notices) to position for
+   before the notice lands. Each QUALIFY match carries a win guide:
+   best route to win, positioning from the evaluation weights,
+   incumbent counter-strategy, clarification questions, teaming
+   gaps, evidence checklist, backward timeline, walk-away triggers.
+   That guide is the answer to "a project matches us - now what is
+   the best way to win it, with everything we need to know?"
+
+```bash
+bidcheck profile build \
+  --description "We build EO/IR cameras and searchlights for coast guards in Sweden and Norway. We do not sell weapons." \
+  --products "EO/IR cameras, searchlights" --out profile.json
+bidcheck search --profile profile.json --days 30 --limit 20 --early-signals
+bidcheck search --profile profile.json --json -o shortlist.json
+```
+
+Profile building is offline and deterministic by default; exclusions
+come only from explicit statements, countries default to the EU/EEA
+with a note, and CPV codes are segment divisions to trim. `--grok`
+enriches keywords/CPV via the Grok API when a key is set. Search is
+the one live-network step (public TED Search API, no key, slow);
+failures are reported plainly, never filled in.
+
 ## Set up your profile in five minutes
 
-BidCheck scores fit against a small JSON file you own. Copy
-`examples/sample_profile.json` and replace the fictional contents:
+BidCheck scores fit against a small JSON file you own. Build it from
+a description as above, start from a segment pack in `profiles/`, or
+copy `examples/sample_profile.json` and replace the fictional contents:
 
 ```json
 {
@@ -110,10 +149,12 @@ bidcheck tender.md --offline --profile profile.json \
 The workflow BidCheck was designed for. One pass a week, a ranked
 shortlist out, and a decline register so nothing disappears silently.
 
-1. **Watch.** Your bot collects new notices from the sources you care
-   about: TED, your national portals, framework call-offs. BidCheck
-   does not fetch notices itself; it qualifies the files your bot saves
-   (`.md`, `.txt`, text-based `.pdf`, or TED `.json`/`.xml`).
+1. **Watch.** `bidcheck search --profile profile.json --days 7
+   --early-signals --json` pulls the week's TED contract notices and
+   planned purchases matching the profile, already ranked. Add
+   national portals and framework call-offs by saving those notices
+   as files (`.md`, `.txt`, text-based `.pdf`, TED `.json`/`.xml`)
+   and qualifying them in step 2.
 2. **Qualify.** For each new notice, the bot runs BidCheck with your
    profile and awards file, JSON format, one output file per notice.
 3. **Rank.** Sort by `assessment.total_score`, but surface the reason,

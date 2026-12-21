@@ -6,6 +6,7 @@ from .awards import AwardsAnalysis
 from .dates import describe_countdown
 from .models import Qualification
 from .scoring import Assessment
+from .winguide import WinGuide
 
 _SECTIONS = (
     ("Eligibility requirements", "eligibility_requirements"),
@@ -68,6 +69,7 @@ def render_json(
     assessment: Assessment | None = None,
     awards: AwardsAnalysis | None = None,
     board_pack: str | None = None,
+    win_guide: WinGuide | None = None,
 ) -> str:
     data = q.to_dict()
     if assessment:
@@ -76,4 +78,6 @@ def render_json(
         data["award_history"] = awards.to_dict()
     if board_pack:
         data["board_pack"] = board_pack
+    if win_guide:
+        data["win_guide"] = win_guide.to_dict()
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"

@@ -1,0 +1,51 @@
+{
+  "_about": "Draft profile built by `bidcheck profile build` from a company description. Review every field before use: keywords, CPV codes, countries and exclusions are inferred starting points, not ground truth.",
+  "company": "Northlight Coastal Systems",
+  "products": [
+    {
+      "name": "EO/IR cameras",
+      "keywords": [
+        "eo/ir cameras",
+        "thermal imaging",
+        "infrared camera",
+        "electro-optical",
+        "surveillance system",
+        "observation system",
+        "searchlight",
+        "cameras"
+      ]
+    },
+    {
+      "name": "searchlights",
+      "keywords": [
+        "searchlights",
+        "thermal imaging",
+        "infrared camera",
+        "electro-optical",
+        "surveillance system",
+        "observation system",
+        "searchlight"
+      ]
+    }
+  ],
+  "cpv_codes": [
+    "38600000",
+    "35120000",
+    "32323500",
+    "35700000",
+    "34500000",
+    "35500000",
+    "50240000",
+    "63720000"
+  ],
+  "countries": [
+    "DK",
+    "FI",
+    "NO",
+    "SE"
+  ],
+  "exclusions": [
+    "weapons",
+    "ammunition"
+  ]
+}

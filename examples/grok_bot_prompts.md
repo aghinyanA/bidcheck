@@ -67,3 +67,17 @@ never submit, never contact the buyer, verdict is not a prediction.
 > the JSON, then test it by qualifying [sample or recent tender file]
 > and show me the verdict and the per-dimension rationales. If a
 > keyword looks too broad or too narrow, say so before we keep it.
+
+## 7. Build my profile and find matching tenders
+
+> Here is my company description: [paste description]. Our products
+> are [product list]. We sell in [countries]. Build my BidCheck
+> profile with `bidcheck profile build`, show me what was inferred
+> and what I should check, and wait for my corrections. Then run
+> `bidcheck search --profile profile.json --days 30 --early-signals`
+> and give me the ranked shortlist: QUALIFY and HOLD tenders with
+> deadlines and TED links, DECLINE in one line each with the reason,
+> and the early signals (planned purchases) separately with how I
+> could position before each notice lands. Do not contact any buyer;
+> this is analysis for our bid board. Repeat the search weekly and
+> only show me new notices since last time.

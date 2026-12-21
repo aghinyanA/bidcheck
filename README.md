@@ -2,8 +2,9 @@
 
 [![tests](https://github.com/aghinyanA/bidcheck/actions/workflows/tests.yml/badge.svg)](https://github.com/aghinyanA/bidcheck/actions/workflows/tests.yml)
 
-**A tender-qualification skill any Grok Bot user can run.**
-Tender document in, bid/no-bid verdict with reasons out.
+**Add BidCheck to your Grok Bot: it watches for projects matching your products and tells you the best way to win each one.**
+
+A tender-qualification skill any Grok Bot user can run. Describe your company, BidCheck builds your profile, searches live TED tenders and early signals (planned purchases) matching your products, ranks them by fit, and for every QUALIFY match writes a win guide: best route to win, positioning, incumbent counter-strategy, clarification questions, teaming gaps, evidence checklist, backward timeline, walk-away triggers.
 
 BidCheck reads a tender document (Markdown, plain text, a text-based PDF,
 or a TED notice saved as JSON/XML) and produces a structured qualification
@@ -21,6 +22,17 @@ author's: zero dependencies, deterministic scoring, stable JSON out,
 and the safety rules (never submit a bid, never contact the buyer,
 clearance/export flagged as questions, verdict is not a prediction of
 award) written into the skill itself.
+
+**Start from your company description.** Paste what you sell; BidCheck
+builds your profile, then searches live TED tenders and early signals
+(planned purchases) matching it, ranked by fit:
+
+```bash
+bidcheck profile build \
+  --description "We build EO/IR cameras and searchlights for coast guards in Sweden and Norway. We do not sell weapons." \
+  --products "EO/IR cameras, searchlights" --out profile.json
+bidcheck search --profile profile.json --days 30 --early-signals
+```
 
 **Try it in 30 seconds, no setup:**
 
@@ -96,6 +108,21 @@ PYTHONPATH=src python3 -m bidcheck examples/sample_tender.md --offline
 ```bash
 # Zero-setup demo: embedded fictional tender, verdict + board-pack summary
 bidcheck demo
+
+# Build a profile from a company description (review the draft before use)
+bidcheck profile build --description-file examples/company_description.txt \
+  --products "EO/IR cameras, searchlights" --out profile.json
+# Optional: --countries SE,NO,DE, --company "Name", --grok to enrich
+# keywords/CPV via the Grok API (needs XAI_API_KEY)
+
+# Search live TED tenders matching the profile, ranked by fit.
+# --early-signals adds prior information notices (planned purchases).
+bidcheck search --profile profile.json --days 30 --limit 20 --early-signals
+bidcheck search --profile profile.json --json -o shortlist.json
+
+# Win guide for one opportunity (search attaches one to each QUALIFY row)
+bidcheck tender.md --offline --profile profile.json \
+  --awards awards.json --win-guide
 
 # MCP server for agent hosts (JSON-RPC over stdio, docs/mcp.md)
 bidcheck mcp
@@ -256,6 +283,41 @@ lighting maintenance (Fit); route to market: direct.
 Note the shape of that verdict: qualify, but the board pack still puts
 the entrenched incumbent and the eligibility burden on the table.
 
+## Profile builder and live TED search
+
+Onboarding is three steps: **describe, build, search.**
+
+1. **Describe.** One paragraph about the company plus a product list.
+   `examples/company_description.txt` is a fictional example.
+2. **Build.** `bidcheck profile build` drafts `profile.json`:
+   product keywords in buyer language, CPV divisions from matched
+   segment packs, countries from your text or `--countries`
+   (default: the full EU/EEA TED area, with a note), and exclusions
+   only from explicit statements ("we do not sell X") - never
+   invented. It prints what was inferred and what to check.
+   `examples/generated_profile.json` is the draft that command
+   produces from the sample description. With `--grok` and an
+   `XAI_API_KEY`, Grok suggests extra keywords/CPV, merged into the
+   offline draft; without a key it fails cleanly and says so.
+3. **Search and win.** `bidcheck search --profile profile.json` queries the
+   public TED Search API (no key; expert query from your CPV codes,
+   product phrases, countries and a `--days` publication window),
+   scores every returned notice against the profile, and prints a
+   ranked shortlist: verdict, score, buyer, deadline countdown,
+   product touched, route, and the TED link for every row.
+   `--early-signals` adds prior information notices - planned
+   purchases that are not tenders yet - as a separate section, so
+   you can position before the contract notice lands. `--json` for
+   agents and registers.
+
+Honest limits: TED search is live network and TED is slow (seconds
+per query); failures exit with a plain message, never invented
+results. CPV divisions are broad, so early shortlists include
+adjacent notices scored HOLD/DECLINE with reasons - trimming CPV
+codes and keywords to your exact market is the tuning step. Search
+covers TED (EU thresholds); national portals below threshold are not
+included. Verdicts remain a qualification aid, not a prediction.
+
 ## Segment profile packs
 
 Nobody should write a profile from scratch. `profiles/` ships five
@@ -350,6 +412,9 @@ tender.md / .txt / .pdf        TED notice .json / .xml
   render_board_pack()      boardpack.py  sourced pack for the bid board
   demo                     demo.py       embedded fictional demo
   MCP server (stdio)       mcp_server.py qualify / TED / board pack tools
+  profile build            profile_builder.py  description -> profile draft
+  search                   ted_search.py live TED query, ranked shortlist
+  win guide                winguide.py   route/positioning/timeline per match
 ```
 
 Design choices:
@@ -373,20 +438,25 @@ Design choices:
 python3 -m unittest discover -s tests -v
 ```
 
-59 tests, no network, no API key: offline extraction against the sample
+81 tests, no network in tests (TED/Grok calls are mocked), no API key: offline extraction against the sample
 tender, deadline parsing and countdowns, TED JSON/XML import, profile
 scoring and verdicts (including the exclusion, past-deadline, no-fit
 and short-deadline caps), award-history analysis, board pack rendering,
 CLI markdown/JSON modes, the zero-setup demo, segment profile packs,
 the MCP server (in-process JSON-RPC), the 20-case eval set at 85%+
-accuracy, clean failure without a key, and PDF text extraction on a
-generated fixture. CI runs the suite on Python 3.11 and 3.12.
+accuracy, profile building from a description, TED query building /
+notice parsing / ranking / error paths with mocked network, clean
+failure without a key, win-guide sections/sources/missing-data
+labelling, and PDF text extraction on a generated fixture. CI runs the suite on Python 3.11 and 3.12.
 
 ## Roadmap
 
 - [ ] Multi-document tenders (notice + specification + draft contract merged
       into one checklist, with source citations per item)
 - [x] TED (Tenders Electronic Daily) notice import from a local JSON/XML file
+- [x] Live TED search ranked against a profile, with early signals
+      (prior information notices); profile builder from a company
+      description
 - [ ] TED notice fetch by publication number (network)
 - [x] Deadline countdown and clarification-question deadline tracking
 - [x] Company profile matching: six-dimension fit scoring against a

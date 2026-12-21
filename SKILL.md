@@ -1,6 +1,6 @@
 ---
 name: bidcheck
-description: Qualify a public tender for a bid/no-bid decision. Turns a tender document or TED notice into a structured checklist, a scored fit assessment (QUALIFY / HOLD / DECLINE) against a company profile, an award-history read, and a sourced bid board pack. Use when the user asks whether to bid, wants a tender qualified, runs a weekly tender sweep, or needs a board pack for a bid/no-bid meeting.
+description: Add BidCheck to a Grok Bot so it watches for projects matching the user's products and tells them the best way to win each one. Builds a profile from a company description, searches live TED tenders and early signals, ranks by fit, writes a win guide per QUALIFY match, and qualifies individual tenders for a bid/no-bid decision. Turns a tender document or TED notice into a structured checklist, a scored fit assessment (QUALIFY / HOLD / DECLINE) against a company profile, an award-history read, and a sourced bid board pack. Use when the user asks whether to bid, wants a tender qualified, runs a weekly tender sweep, or needs a board pack for a bid/no-bid meeting.
 ---
 
 # BidCheck: tender qualification skill
@@ -12,6 +12,9 @@ the bid/no-bid call.
 
 ## When to use
 
+- The user describes their company/products and wants matching
+  tenders found: build the profile, show the draft for correction,
+  then search TED with early signals.
 - The user shares a tender document or notice and asks: should we bid?
 - A weekly tender sweep: qualify each new notice against the company
   profile and deliver a ranked shortlist with verdicts and reasons.
@@ -27,7 +30,8 @@ export-control advice.
 | Input | Required | Notes |
 |---|---|---|
 | Tender document | yes | `.md`, `.txt`, text-based `.pdf`, or a TED notice saved as `.json` (Search API style) / `.xml` (eForms UBL) |
-| Company profile JSON | for scoring | Products with keywords, CPV codes, countries, exclusion keywords. Start from a segment pack in `profiles/` (EO/IR, C-UAS, naval, cyber, facilities) and edit keywords; setup takes about five minutes (see `docs/grok-bot.md`) |
+| Company description + products | onboarding | Plain language; `profile build` drafts the profile. Show inferred/check lists and let the user correct it before searching |
+| Company profile JSON | for scoring/search | Products with keywords, CPV codes, countries, exclusion keywords. Build it, start from a segment pack in `profiles/`, or edit by hand |
 | Award history JSON | optional | Buyer, winner, title, award date, value, duration, from published award notices. Start from `examples/sample_awards.json` |
 | `XAI_API_KEY` | Grok engine only | Read from the environment, never written to disk |
 
@@ -36,6 +40,15 @@ export-control advice.
 ```bash
 # Zero-setup demo (embedded fictional tender, verdict + board-pack summary)
 bidcheck demo
+
+# Onboarding: description -> profile draft -> live TED search + early signals
+bidcheck profile build --description "..." --products "A, B" \
+  --countries SE,NO --out profile.json
+bidcheck search --profile profile.json --days 30 --limit 20 --early-signals
+bidcheck search --profile profile.json --json -o shortlist.json
+
+# Win guide for one opportunity (search attaches one to each QUALIFY row)
+bidcheck tender.md --offline --profile profile.json --awards awards.json --win-guide
 
 # MCP server for agent hosts (tools: qualify_tender, qualify_ted_notice, board_pack)
 bidcheck mcp   # see docs/mcp.md
@@ -92,6 +105,18 @@ Markdown checklist by default; `--board-pack` for the meeting document;
   (`[start, end]` dates or null)
 - `board_pack` (only with `--board-pack --format json`): the pack as a
   markdown string
+
+Search JSON: `tenders[]` and `early_signals[]`, each row with
+`reference`, `title`, `buyer`, `country`, `deadline`,
+`days_to_deadline`, `url` (TED notice), and the full `assessment`.
+Early signals are planned purchases, not tenders: no deadline exists
+yet; frame them as positioning windows. QUALIFY rows carry
+`win_guide` (route_to_win, positioning, incumbent_counter_strategy,
+clarification_questions, teaming_gaps, evidence_checklist,
+backward_timeline, risks_and_walkaway_triggers): present it as the
+pursuit plan, keep its missing-data labels, and never add buyer
+intent, prices or win probabilities it does not contain. Search needs network and
+TED is slow; on failure report the error plainly, never invent rows.
 
 When reporting to the user, lead with verdict, score, product, route,
 and days to deadline. Always include the decline reasons for DECLINE
