@@ -180,3 +180,21 @@ data is included in this repository.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## About the builder
+
+BidCheck is the open-source core of **Pursignia**, a tender and bid
+qualification product for defence and critical-infrastructure suppliers,
+built by Armen Aghinyan (Stockholm), who has 16+ years in defence and
+government procurement on the supplier side. The Pursignia application
+itself is private; this repository is the public qualification engine.
+
+Armen also builds **Gbrain**, a local-first personal AI chief-of-staff
+system: a private knowledge workspace with hybrid retrieval and local
+embeddings that runs agent workflows over his own documents, with strict
+data separation between projects. Gbrain is private by design; BidCheck
+is where the public, reusable parts land.
+
+The plan with Grok: use the Grok API as BidCheck's extraction engine for
+real tender documents, and Grok Bot agents for weekly tender sweeps that
+qualify new notices and deliver a ranked shortlist.
