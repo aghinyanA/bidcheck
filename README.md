@@ -57,8 +57,23 @@ the demo is reproducible (pass `--today` to move it).
 - **Grok Bot builders** who want a ready-made qualification step for a
   tender-watch agent: weekly sweep in, ranked shortlist out.
 
+**Live demo:** [aghinyana.github.io/bidcheck](https://aghinyana.github.io/bidcheck/)
+- describe your company in the browser, BidCheck builds the profile,
+searches live TED, ranks matches, shows early signals and a win guide
+for the top match. (GitHub Pages must be enabled for this repo,
+Settings -> Pages -> deploy from branch, folder `/site`; until then
+open [`site/index.html`](site/index.html) locally. If the TED API is
+unreachable from your browser, the page falls back to embedded
+fictional results, clearly labelled DEMO DATA.)
+
 **Start here**
 
+- [`site/`](site/): the live demo page (vanilla HTML/CSS/JS, no
+  dependencies, no CDNs).
+- [`docs/agent-team.md`](docs/agent-team.md): run BidCheck as a
+  four-role agent team - Scout, Analyst, Red Team, Coach.
+- [`docs/benchmark.md`](docs/benchmark.md): BidCheck vs a
+  keyword-alert baseline, measured on the eval set.
 - [`SKILL.md`](SKILL.md): the agent skill definition. Copy this into
   your bot's skill set; it carries the commands, output fields, and
   safety rules.
@@ -75,6 +90,46 @@ the demo is reproducible (pass `--today` to move it).
   naval, cyber, facilities). Pick one, edit the keywords, score.
 - [`evals/`](evals/): 20 fictional tenders with expected verdicts;
   `python3 evals/run_evals.py` prints measured accuracy.
+
+## WOW batch: demo page, weekly report, agent team
+
+- **Live demo page** ([`site/`](site/), placeholder URL
+  https://aghinyana.github.io/bidcheck/ once GitHub Pages is enabled
+  for the repo, Settings -> Pages -> deploy from branch, folder
+  `/site`): company description in, profile built in the browser,
+  live TED search, ranked matches with verdict badges, early
+  signals, declines with reasons, matches-by-country summary, and a
+  win guide for the top match. Vanilla HTML/CSS/JS, self-contained,
+  no CDNs or fonts. If the TED API cannot be reached from the
+  browser (CORS/network/timeout), it falls back to embedded
+  fictional results, clearly labelled **DEMO DATA**.
+- **BidCheck Weekly** (`bidcheck weekly`): the dated report a Grok
+  Bot delivers every week - top QUALIFY matches with win-guide
+  summaries, early signals, the why-not register (declines with
+  reasons), and a coverage note stating exactly what was searched
+  and what was not. Live TED by default; `--offline-sample` renders
+  the same format from fictional notices, labelled SAMPLE (see
+  [`reports/bidcheck-weekly-2026-12-21-sample.md`](reports/bidcheck-weekly-2026-12-21-sample.md)).
+- **Agent team** ([`docs/agent-team.md`](docs/agent-team.md),
+  prompts in [`examples/agent_team_prompts.md`](examples/agent_team_prompts.md)):
+  Scout finds, Analyst scores, Red Team attacks the bid, Coach
+  writes the win guide and calendar. One skill, four argued roles,
+  human makes the call.
+- **Calendar export** (`--ics deadlines.ics` on qualify, search and
+  weekly): clarification and submission deadline events with
+  reminders 7 days and 48 hours before. Missing dates produce no
+  event; nothing is invented.
+- **Why-not register** (`bidcheck feedback`): agree/disagree on a
+  verdict, with a required reason, stored in a register JSON you
+  own. Keyword weights adjust in a profile copy (clamped 0.2-2.0,
+  HOLD feedback recorded but never tuned on), so the filter learns
+  only from dated human judgement.
+- **Benchmark** ([`docs/benchmark.md`](docs/benchmark.md),
+  `bidcheck benchmark`): on the 20-case fictional eval set,
+  BidCheck scores 20/20 verdict accuracy with 0 noise surfaced;
+  a keyword-alert baseline scores 10/20 and surfaces 10 notices a
+  bid board would hold or decline. Honest label: fictional
+  regression set, not field accuracy.
 
 ## Three ways in, one checklist out
 
@@ -123,6 +178,19 @@ bidcheck search --profile profile.json --json -o shortlist.json
 # Win guide for one opportunity (search attaches one to each QUALIFY row)
 bidcheck tender.md --offline --profile profile.json \
   --awards awards.json --win-guide
+
+# BidCheck Weekly: dated report + deadline calendar file
+bidcheck weekly --profile profile.json --out reports/ --ics deadlines.ics
+bidcheck weekly --segment eo-ir-supplier --out reports/
+bidcheck weekly --offline-sample --out reports/   # fictional, labelled SAMPLE
+
+# Why-not feedback: agree/disagree with a reason tunes keyword weights
+bidcheck feedback --register register.json --ref 123456-2026 --disagree \
+  --reason "We sell harbour sensors now" --keywords "harbour sensor" \
+  --profile profile.json
+
+# Benchmark vs keyword-alert baseline (docs/benchmark.md)
+bidcheck benchmark
 
 # MCP server for agent hosts (JSON-RPC over stdio, docs/mcp.md)
 bidcheck mcp
@@ -415,6 +483,11 @@ tender.md / .txt / .pdf        TED notice .json / .xml
   profile build            profile_builder.py  description -> profile draft
   search                   ted_search.py live TED query, ranked shortlist
   win guide                winguide.py   route/positioning/timeline per match
+  weekly report            weekly.py     BidCheck Weekly + sample data
+  calendar export          ics.py        deadline events, 7d/48h reminders
+  why-not register         feedback.py   agree/disagree -> keyword weights
+  benchmark                benchmark.py  vs keyword-alert baseline
+  live demo page           site/         vanilla JS, TED fetch, DEMO DATA fallback
 ```
 
 Design choices:
@@ -438,7 +511,7 @@ Design choices:
 python3 -m unittest discover -s tests -v
 ```
 
-81 tests, no network in tests (TED/Grok calls are mocked), no API key: offline extraction against the sample
+102 tests, no network in tests (TED/Grok calls are mocked), no API key: offline extraction against the sample
 tender, deadline parsing and countdowns, TED JSON/XML import, profile
 scoring and verdicts (including the exclusion, past-deadline, no-fit
 and short-deadline caps), award-history analysis, board pack rendering,
@@ -447,7 +520,10 @@ the MCP server (in-process JSON-RPC), the 20-case eval set at 85%+
 accuracy, profile building from a description, TED query building /
 notice parsing / ranking / error paths with mocked network, clean
 failure without a key, win-guide sections/sources/missing-data
-labelling, and PDF text extraction on a generated fixture. CI runs the suite on Python 3.11 and 3.12.
+labelling, weekly report sections/sample labelling, ICS escaping/
+folding/reminders, why-not feedback weights, benchmark numbers,
+demo-site self-containment, and PDF text extraction on a generated
+fixture. CI runs the suite on Python 3.11 and 3.12.
 
 ## Roadmap
 
@@ -468,6 +544,10 @@ labelling, and PDF text extraction on a generated fixture. CI runs the suite on 
       (docs/grok-bot.md, SKILL.md, examples/grok_bot_prompts.md)
 - [x] Zero-setup demo (`bidcheck demo`), segment profile packs,
       MCP server for agent hosts, 20-case eval set
+- [x] Live demo page (site/), BidCheck Weekly report generator,
+      agent-team recipe (Scout/Analyst/Red Team/Coach), calendar
+      export (.ics), why-not feedback register, keyword-baseline
+      benchmark
 - [ ] OCR path for scanned PDFs
 
 ## Status and honesty note

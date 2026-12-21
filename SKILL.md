@@ -50,6 +50,22 @@ bidcheck search --profile profile.json --json -o shortlist.json
 # Win guide for one opportunity (search attaches one to each QUALIFY row)
 bidcheck tender.md --offline --profile profile.json --awards awards.json --win-guide
 
+# BidCheck Weekly: dated report (top QUALIFY + win-guide summaries,
+# early signals, declines with reasons, coverage note) + calendar file
+bidcheck weekly --profile profile.json --out reports/ --ics deadlines.ics
+bidcheck weekly --segment eo-ir-supplier --out reports/
+bidcheck weekly --offline-sample --out reports/   # fictional, labelled SAMPLE
+
+# Deadline calendar events on any qualify/search/weekly run
+# (clarification + submission, reminders 7 days and 48 hours before)
+bidcheck tender.md --offline --profile profile.json --ics deadlines.ics
+bidcheck search --profile profile.json --early-signals --ics deadlines.ics
+
+# Why-not feedback: agree/disagree with a reason tunes keyword weights
+bidcheck feedback --register register.json --ref 123456-2026 --disagree \
+  --reason "We sell harbour sensors now" --keywords "harbour sensor" \
+  --profile profile.json
+
 # MCP server for agent hosts (tools: qualify_tender, qualify_ted_notice, board_pack)
 bidcheck mcp   # see docs/mcp.md
 
@@ -122,6 +138,29 @@ When reporting to the user, lead with verdict, score, product, route,
 and days to deadline. Always include the decline reasons for DECLINE
 items in a sweep; the filter must stay visible. Quote rationales rather
 than paraphrasing scores into confidence.
+
+## Agent team: Scout, Analyst, Red Team, Coach
+
+Run the skill as a four-role team when the user wants a weekly
+rhythm, not a one-off answer (full recipe: `docs/agent-team.md`,
+prompts: `examples/agent_team_prompts.md`):
+
+- **Scout** builds the profile and sweeps: `profile build`,
+  `search --early-signals`, `weekly`. Delivers the shortlist,
+  early signals, declines with reasons, and the coverage note.
+  Never invents rows; TED failure is reported plainly.
+- **Analyst** deep-qualifies picked opportunities: board pack with
+  award history, six dimensions with rationales, missing labelled.
+- **Red Team** attacks the bid: incumbent case, eligibility gaps,
+  clearance/export questions, route reality, walk-away triggers.
+  Never argues an exclusion hit back into contention.
+- **Coach** writes the win guide and calendar deadlines
+  (`--win-guide`, `--ics`) and drafts clarification questions for
+  the human to send. No role contacts a buyer or submits anything.
+
+Human agree/disagree feedback goes to the why-not register
+(`bidcheck feedback`); keyword weights in the profile copy adjust
+from dated reasons only.
 
 ## Safety rules
 

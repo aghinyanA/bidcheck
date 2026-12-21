@@ -420,6 +420,24 @@ def render_search_markdown(results: SearchResults, profile: CompanyProfile, days
                 lines += _hit_lines(hit, rank) + [""]
         else:
             lines += ["No matching prior information notices in the window.", ""]
+    declines = [h for h in results.hits if h.assessment.verdict == "DECLINE"]
+    if declines:
+        lines += [
+            "## Why-not register: declines with reasons",
+            "",
+            "The filter stays visible. Disagree with a call? Record "
+            "it with `bidcheck feedback --register register.json "
+            "--ref <ref> --disagree --reason \"...\" "
+            "--keywords \"...\"` and the profile weights adjust.",
+            "",
+        ]
+        for hit in declines:
+            q, a = hit.qualification, hit.assessment
+            lines.append(
+                f"- **DECLINE {a.total}/100** {q.title} "
+                f"(ref {q.reference or 'unknown'}): {a.verdict_reason}"
+            )
+        lines.append("")
     qualify_guides = [h for h in results.hits if h.win_guide]
     if qualify_guides:
         lines += ["## Win guides for QUALIFY matches", ""]

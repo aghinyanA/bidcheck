@@ -168,26 +168,43 @@ def assess(
     dimensions: list[Dimension] = []
 
     # --- product fit -----------------------------------------------------
-    best_name, best_hits = None, []
+    # Keyword hits are weighted by feedback (profile.keyword_weights,
+    # default 1.0): agree/disagree on past verdicts tunes how much a
+    # keyword counts, never whether it matched.
+    def weighted(hits: list[str]) -> float:
+        return sum(
+            profile.keyword_weights.get(h.strip().lower(), 1.0) for h in hits
+        )
+
+    best_name, best_hits, best_weight = None, [], 0.0
     for product in profile.products:
         hits = _hits(text, product.keywords)
-        if len(hits) > len(best_hits):
-            best_name, best_hits = product.name, hits
+        if weighted(hits) > best_weight or (
+            hits and best_name is None
+        ):
+            best_name, best_hits, best_weight = product.name, hits, weighted(hits)
     cpv_exact = [c for c in q.cpv_codes if c in profile.cpv_codes]
     cpv_prefix = [
         c for c in q.cpv_codes
         if c not in cpv_exact and any(c[:4] == p[:4] for p in profile.cpv_codes)
     ]
-    base = {0: 5, 1: 45, 2: 65, 3: 80}.get(len(best_hits), 92)
+    effective_hits = round(best_weight)
+    base = {0: 5, 1: 45, 2: 65, 3: 80}.get(effective_hits, 92)
     product_score = _clamp(base + (8 if cpv_exact else 4 if cpv_prefix else 0))
-    if len(best_hits) >= 3 or cpv_exact:
+    if effective_hits >= 3 or cpv_exact:
         fit_level = "Fit"
     elif best_hits or cpv_prefix:
         fit_level = "Partial"
     else:
         fit_level = "Adjacent"
+    weighted_note = (
+        f" (feedback-weighted as {best_weight:.2f})"
+        if profile.keyword_weights and best_hits
+        and abs(best_weight - len(best_hits)) > 0.01
+        else ""
+    )
     rationale = (
-        f"{len(best_hits)} keyword(s) for '{best_name}' matched"
+        f"{len(best_hits)} keyword(s) for '{best_name}' matched{weighted_note}"
         + (f": {', '.join(best_hits)}" if best_hits else "")
         + (f"; CPV {', '.join(cpv_exact)} matches the profile exactly" if cpv_exact else "")
         + (f"; CPV {', '.join(cpv_prefix)} shares a CPV group with the profile" if cpv_prefix else "")

@@ -206,6 +206,22 @@ the tool:
   and turn into explicit questions. Your bot should report them as
   unknown, not estimate them.
 
+## Agent team, weekly report, feedback
+
+- Run BidCheck as a four-role team (Scout, Analyst, Red Team,
+  Coach): [agent-team.md](agent-team.md), prompts in
+  [`examples/agent_team_prompts.md`](../examples/agent_team_prompts.md).
+- `bidcheck weekly --profile profile.json --out reports/
+  --ics deadlines.ics` generates the dated BidCheck Weekly report
+  plus deadline calendar events (reminders 7 days and 48 hours).
+- Disagree with a decline? `bidcheck feedback --register
+  register.json --ref <ref> --disagree --reason "..."
+  --keywords "..." --profile profile.json` records the reason and
+  adjusts keyword weights in the profile copy.
+- Live demo page: [`site/`](../site/) (placeholder
+  https://aghinyana.github.io/bidcheck/ once GitHub Pages is
+  enabled). Benchmark vs keyword alerts: [benchmark.md](benchmark.md).
+
 ## Honest limits
 
 The offline engine is heuristic and will miss requirements buried in

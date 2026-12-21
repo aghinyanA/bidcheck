@@ -42,6 +42,9 @@ class CompanyProfile:
     cpv_codes: list[str] = field(default_factory=list)
     countries: list[str] = field(default_factory=list)
     exclusions: list[str] = field(default_factory=list)
+    # Per-keyword multipliers from agree/disagree feedback
+    # (feedback.py); absent keyword = 1.0. Clamped 0.2-2.0 on load.
+    keyword_weights: dict[str, float] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, data: dict) -> "CompanyProfile":
@@ -75,12 +78,26 @@ class CompanyProfile:
                 )
             else:
                 raise ProfileError("Each profile product needs at least a 'name'.")
+        raw_weights = data.get("keyword_weights") or {}
+        if not isinstance(raw_weights, dict):
+            raise ProfileError("Profile field 'keyword_weights' must be an object.")
+        keyword_weights: dict[str, float] = {}
+        for keyword, weight in raw_weights.items():
+            try:
+                keyword_weights[str(keyword).strip().lower()] = max(
+                    0.2, min(2.0, float(weight))
+                )
+            except (TypeError, ValueError):
+                raise ProfileError(
+                    f"keyword_weights[{keyword!r}] must be a number."
+                ) from None
         return cls(
             company=str(data.get("company") or "Unnamed company").strip(),
             products=products,
             cpv_codes=[c.replace("-", "").strip() for c in strings("cpv_codes")],
             countries=[c.upper() for c in strings("countries")],
             exclusions=strings("exclusions"),
+            keyword_weights=keyword_weights,
         )
 
 
