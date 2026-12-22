@@ -219,6 +219,40 @@ class TedSearchTests(unittest.TestCase):
             fetch_notices("query", opener=opener)
         self.assertIn("HTTP 400", str(ctx.exception))
 
+    def test_fetch_retries_dropped_response(self):
+        # Live 2026-12-22: TED/CloudFront intermittently drops large
+        # chunked responses (IncompleteRead) and 307s POSTs.
+        import http.client
+
+        calls = {"n": 0}
+        payload = json.dumps(
+            {"totalNoticeCount": 0, "notices": []}).encode()
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                if calls["n"] < 3:
+                    raise http.client.IncompleteRead(b"partial")
+                return payload
+
+        def opener(request, timeout=None):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise urllib.error.HTTPError(
+                    request.full_url, 307, "Redirect", None,
+                    io.BytesIO(b""))
+            return Resp()
+
+        with mock.patch("bidcheck.ted_search.time.sleep"):
+            total, notices = fetch_notices("query", opener=opener)
+        self.assertEqual((total, notices), (0, []))
+        self.assertEqual(calls["n"], 3)
+
     def test_fetch_unreachable_is_clear(self):
         def opener(request, timeout=None):
             raise urllib.error.URLError("no route")

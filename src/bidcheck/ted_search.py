@@ -16,8 +16,10 @@ an empty shortlist means TED returned nothing for that query.
 
 from __future__ import annotations
 
+import http.client
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -264,27 +266,50 @@ def fetch_notices(
         method="POST",
     )
     open_url = opener or urllib.request.urlopen
-    try:
-        with open_url(request, timeout=timeout) as response:
-            body = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:500]
-        raise TedSearchError(
-            f"TED Search API returned HTTP {exc.code}: {detail}. "
-            "The query may use a field or value TED rejects; try "
-            "fewer CPV codes/countries, or check the query on "
-            "ted.europa.eu expert search."
-        ) from exc
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise TedSearchError(
-            f"Could not reach the TED Search API ({exc}). TED is "
-            "often slow; retry in a minute, or check your network. "
-            "No results were invented to fill the gap."
-        ) from exc
-    except json.JSONDecodeError as exc:
-        raise TedSearchError(
-            "TED Search API returned a response that is not JSON."
-        ) from exc
+    # TED sometimes drops large chunked responses mid-read
+    # (http.client.IncompleteRead, seen live 2026-12-22 on the first
+    # real Weekly run). Retry transient read failures a few times
+    # before giving up; never parse a partial body.
+    body = None
+    last_exc: Exception | None = None
+    for attempt in range(12):
+        try:
+            with open_url(request, timeout=timeout) as response:
+                body = json.loads(response.read().decode("utf-8"))
+            break
+        except (http.client.IncompleteRead, ConnectionResetError) as exc:
+            last_exc = exc
+            if attempt < 11:
+                time.sleep(min(2 * (attempt + 1), 10))
+                continue
+            raise TedSearchError(
+                f"TED Search API dropped the response mid-read after "
+                f"12 attempts ({exc}). Retry in a minute. "
+                "No results were invented to fill the gap."
+            ) from exc
+        except urllib.error.HTTPError as exc:
+            if exc.code in (307, 429, 502, 503, 504) and attempt < 11:
+                # CloudFront intermittently 307s TED POSTs (live
+                # 2026-12-22); same request usually succeeds.
+                time.sleep(min(2 * (attempt + 1), 10))
+                continue
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            raise TedSearchError(
+                f"TED Search API returned HTTP {exc.code}: {detail}. "
+                "The query may use a field or value TED rejects; try "
+                "fewer CPV codes/countries, or check the query on "
+                "ted.europa.eu expert search."
+            ) from exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            raise TedSearchError(
+                f"Could not reach the TED Search API ({exc}). TED is "
+                "often slow; retry in a minute, or check your network. "
+                "No results were invented to fill the gap."
+            ) from exc
+        except json.JSONDecodeError as exc:
+            raise TedSearchError(
+                "TED Search API returned a response that is not JSON."
+            ) from exc
     notices = body.get("notices") or []
     total = body.get("totalNoticeCount")
     return (int(total) if isinstance(total, int) else len(notices)), notices

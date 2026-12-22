@@ -122,6 +122,10 @@ fictional results, clearly labelled DEMO DATA.)
   no CDNs or fonts. If the TED API cannot be reached from the
   browser (CORS/network/timeout), it falls back to embedded
   fictional results, clearly labelled **DEMO DATA**.
+- **First live Weekly, 2026-12-22:** [EO/IR segment](reports/bidcheck-weekly-2026-12-22-eo-ir-supplier.md)
+  (68 matching tenders, 3 QUALIFY in top 10) and
+  [IT/software segment](reports/bidcheck-weekly-2026-12-22-it-software-public-sector.md)
+  (750 matching, 9 QUALIFY in top 10), both from live TED.
 - **BidCheck Weekly** (`bidcheck weekly`): the dated report a Grok
   Bot delivers every week - top QUALIFY matches with win-guide
   summaries, early signals, the why-not register (declines with

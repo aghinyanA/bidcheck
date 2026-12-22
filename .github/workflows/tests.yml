@@ -23,3 +23,9 @@ jobs:
         run: |
           PYTHONPATH=src python -m bidcheck examples/sample_tender.md --offline --today 2026-12-21 > /dev/null
           PYTHONPATH=src python -m bidcheck examples/sample_ted_notice.json --today 2026-12-21 > /dev/null
+          PYTHONPATH=src python -m bidcheck demo > /dev/null
+          python evals/run_evals.py > /dev/null
+          PYTHONPATH=src python -m bidcheck examples/sample_tender.md --offline --today 2026-12-21 --profile examples/sample_profile.json --awards examples/sample_awards.json --board-pack > /dev/null
+          PYTHONPATH=src python -m bidcheck weekly --offline-sample --today 2026-12-21 --out /tmp/reports --ics /tmp/deadlines.ics > /dev/null
+          PYTHONPATH=src python -m bidcheck benchmark > /dev/null
+          node --check site/app.js
