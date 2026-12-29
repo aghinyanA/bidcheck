@@ -126,6 +126,11 @@ fictional results, clearly labelled DEMO DATA.)
   (68 matching tenders, 3 QUALIFY in top 10) and
   [IT/software segment](reports/bidcheck-weekly-2026-12-22-it-software-public-sector.md)
   (750 matching, 9 QUALIFY in top 10), both from live TED.
+- **Weekly #2, 2026-12-29:** [EO/IR segment](reports/bidcheck-weekly-2026-12-29-eo-ir-supplier.md)
+  (35 matching tenders, 2 QUALIFY in top 10, 1 early signal) and
+  [IT/software segment](reports/bidcheck-weekly-2026-12-29-it-software-public-sector.md)
+  (466 matching, 5 QUALIFY in top 10, 21 early signals), both from
+  live TED, window 2026-12-22 to 2026-12-29.
 - **BidCheck Weekly** (`bidcheck weekly`): the dated report a Grok
   Bot delivers every week - top QUALIFY matches with win-guide
   summaries, early signals, the why-not register (declines with
